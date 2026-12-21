@@ -50,9 +50,12 @@ wedding/venue.jpg, final.jpg
 - Run `npm run images` to shrink oversized photos (max 2000px wide, JPEG quality 82). Originals are saved to `photos-original/` (git-ignored). Aim for under ~400 KB per photo, because most guests will open the link on mobile data.
 
 ### Replacing the music
-Put an MP3 at `public/assets/audio/wedding-music.mp3` (or change `audio.src`).
-Use music you own or that is properly licensed (royalty-free or Creative Commons with attribution). The music button and the "Enter with music" option appear only when the file exists. Music never autoplays; it starts only after a tap.
+Two optional tracks go in `public/assets/audio/` (paths are set in `audio` inside `weddingData.js`):
 
+- `entry-music.mp3`: on the welcome screen. Visitors tap **Play music** to start it. When they press **Enter Invitation**, it crossfades into the main track.
+- `wedding-music.mp3`: the main track inside the invitation, controlled by the floating music button.
+
+Music never autoplays; it only starts after a tap. Each control appears only if its file exists. Use music you own or that is properly licensed. Keep files small (roughly 2 to 4 MB, 96 to 128 kbps) for mobile data.
 ### Editing the timeline / adding functions
 Events live in `events`. The timeline, Haldi section, Wedding section and countdown all read from that list.
 Mehendi & Sangeet (31 December 2026, 6:00 PM, Ner, Dhule) are already listed. To add another function, copy an entry, give it a unique `id` and fill in `startsAt` (for example `'2027-01-01T11:00:00+05:30'`), `venue`, `location`, `mapsUrl` and `description`. Events sort by date automatically.
@@ -115,6 +118,7 @@ src/
 - **No JS animation dependency:** content is only hidden before reveal while GSAP is running. If animation fails, the page remains fully readable.
 - Icons are inlined [Lucide](https://lucide.dev) SVGs, so there is no extra icon library.
 - Fonts (Cormorant Garamond, Manrope, Noto Serif Devanagari) load from Google Fonts. Text shows in fallback serif/sans fonts until they arrive.
+
 
 
 

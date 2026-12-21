@@ -2,87 +2,118 @@ import gsap from 'gsap';
 import { $, toast } from './utils.js';
 
 /**
- * Optional background music.
+ * Optional background music with two tracks ('entry' and 'main').
  * - Never autoplays: playback starts only from a click/tap handler.
- * - The <audio> element is created lazily, so no bytes are downloaded
- *   until the visitor asks for music.
+ * - Audio elements are created lazily, so nothing downloads until requested.
+ * - Switching tracks crossfades.
+ *
+ * `available` says which tracks actually exist, e.g. { entry: true, main: true }.
  */
-export function initAudio(cfg) {
+export function initAudio(cfg, available) {
   const btn = $('#music-btn');
-  let audio = null;
+  const names = ['entry', 'main'].filter((n) => cfg[n]?.src && available[n]);
+  const tracks = Object.fromEntries(names.map((n) => [n, { el: null, fade: { v: 0 } }]));
+  const listeners = new Set();
+  let current = null;
   let playing = false;
-  let fileMissing = false;
   let resumeAfterHide = false;
-  const fade = { v: 0 };
 
-  const ensure = () => {
-    if (audio) return audio;
-    audio = new Audio();
-    audio.src = cfg.src;
-    audio.loop = true;
-    audio.preload = 'auto';
-    audio.volume = 0;
-    audio.addEventListener('error', () => {
-      fileMissing = true;
-      playing = false;
-      render();
-      toast('Music file not found. Add assets/audio/wedding-music.mp3');
-    });
-    return audio;
-  };
-
-  const render = () => {
+  const notify = () => {
     btn.classList.toggle('is-playing', playing);
     btn.setAttribute('aria-pressed', String(playing));
     btn.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${cfg.label}`);
+    listeners.forEach((fn) => fn({ playing, current }));
   };
 
-  const fadeTo = (value, duration, done) => {
-    gsap.killTweensOf(fade);
-    fade.v = audio.volume;
-    gsap.to(fade, {
+  const ensure = (name) => {
+    const t = tracks[name];
+    if (t.el) return t.el;
+    t.el = new Audio();
+    t.el.src = cfg[name].src;
+    t.el.loop = true;
+    t.el.preload = 'auto';
+    t.el.volume = 0;
+    t.el.addEventListener('error', () => {
+      if (current === name) {
+        playing = false;
+        notify();
+      }
+      toast('Music could not be loaded');
+    });
+    return t.el;
+  };
+
+  const fadeTo = (name, value, duration, done) => {
+    const t = tracks[name];
+    if (!t?.el) return done?.();
+    gsap.killTweensOf(t.fade);
+    t.fade.v = t.el.volume;
+    gsap.to(t.fade, {
       v: value,
       duration,
       ease: 'power1.inOut',
-      onUpdate: () => (audio.volume = Math.min(1, Math.max(0, fade.v))),
+      onUpdate: () => (t.el.volume = Math.min(1, Math.max(0, t.fade.v))),
       onComplete: done,
     });
   };
 
-  const play = async () => {
-    const a = ensure();
+  /** Start a track (crossfading from whatever is playing). Call from a user gesture. */
+  const play = async (name) => {
+    if (!tracks[name]) return false;
+    if (playing && current === name) return true;
+    const previous = playing ? current : null;
     try {
-      await a.play(); // allowed: we are inside a user gesture
-      playing = true;
-      fileMissing = false;
-      fadeTo(cfg.volume, 1.6);
-    } catch (err) {
-      playing = false;
-      if (!fileMissing) toast('Tap the music button to start the music');
+      const el = ensure(name);
+      await el.play();
+    } catch {
+      toast('Tap the music button to start the music');
+      return false;
     }
-    render();
+    if (previous && previous !== name) {
+      fadeTo(previous, 0, 1.4, () => tracks[previous].el.pause());
+    }
+    current = name;
+    playing = true;
+    fadeTo(name, cfg.volume, 1.8);
+    notify();
+    return true;
   };
 
   const pause = () => {
-    if (!audio) return;
+    if (!playing || !current) return;
+    const name = current;
     playing = false;
-    render();
-    fadeTo(0, 0.9, () => audio.pause());
+    notify();
+    fadeTo(name, 0, 0.9, () => tracks[name].el.pause());
   };
 
-  btn.addEventListener('click', () => (playing ? pause() : play()));
+  /** Move to the main track if music is playing (used when entering the invitation). */
+  const switchTo = (name) => (tracks[name] ? play(name) : Promise.resolve(false));
 
-  // Pause while the tab is hidden, resume when visitor returns.
+  btn.addEventListener('click', () => {
+    if (playing) pause();
+    else play(tracks.main ? 'main' : current || names[0]);
+  });
+
   document.addEventListener('visibilitychange', () => {
-    if (!audio) return;
+    const el = current && tracks[current]?.el;
+    if (!el) return;
     if (document.hidden && playing) {
       resumeAfterHide = true;
-      audio.pause();
+      el.pause();
     } else if (!document.hidden && resumeAfterHide) {
       resumeAfterHide = false;
-      audio.play().catch(() => {});
+      el.play().catch(() => {});
     }
   });
 
-  return { play, pause, isPlaying: () => playing };
+  return {
+    play,
+    pause,
+    switchTo,
+    has: (name) => Boolean(tracks[name]),
+    hasAny: () => names.length > 0,
+    isPlaying: () => playing,
+    onChange: (fn) => listeners.add(fn),
+  };
 }

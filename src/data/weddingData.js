@@ -261,13 +261,18 @@ export const weddingData = {
     photoAlt: 'Saurabh and Chaitali',
   },
 
-  /* ── Audio ─────────────────────────────────────────────────────────── */
+  /* ── Audio ─────────────────────────────────────────────────────────────
+   * Two optional tracks. Both start only after a visitor taps something.
+   *  entry : plays on the welcome screen if the visitor taps "Play music"
+   *  main  : plays inside the invitation; entry crossfades into it on "Enter"
+   * Either file may be missing; its controls simply stay hidden.
+   */
   audio: {
-    src: media('audio/wedding-music.mp3'),
+    entry: { src: media('audio/entry-music.mp3') },
+    main: { src: media('audio/wedding-music.mp3') },
     volume: 0.5,
     label: 'Wedding music',
   },
-
   /* ── Navigation ────────────────────────────────────────────────────── */
   nav: [
     { label: 'Home', target: 'home' },
@@ -279,6 +284,7 @@ export const weddingData = {
     { label: 'Location', target: 'location' },
   ],
 };
+
 
 
 

@@ -37,9 +37,7 @@ $$('img', app).forEach((img) => img.complete && img.naturalWidth === 0 && img.ge
 initNavigation(data.meta);
 initCountdown(data);
 initGallery(data.gallery);
-const audio = initAudio(data.audio);
 const animated = initAnimations();
-
 /* Only offer music controls when the MP3 has actually been added. */
 const hasAudio = async (src) => {
   try {
@@ -52,13 +50,27 @@ const hasAudio = async (src) => {
     return false;
   }
 };
-const audioAvailable = await hasAudio(data.audio.src);
+const [entryOk, mainOk] = await Promise.all([hasAudio(data.audio.entry.src), hasAudio(data.audio.main.src)]);
+const audio = initAudio(data.audio, { entry: entryOk, main: mainOk });
+
+/* Welcome-screen music toggle (starts the entry track after a tap) */
+const welcomeMusic = $('#welcome-music');
+if (welcomeMusic && entryOk) {
+  welcomeMusic.hidden = false;
+  welcomeMusic.addEventListener('click', () => (audio.isPlaying() ? audio.pause() : audio.play('entry')));
+  audio.onChange(({ playing }) => {
+    welcomeMusic.setAttribute('aria-pressed', String(playing));
+    welcomeMusic.querySelector('span').textContent = playing ? 'Pause music' : 'Play music';
+  });
+}
 
 initWelcome({
-  audioAvailable,
+  audioAvailable: mainOk,
   onEnter: (withMusic) => {
-    if (audioAvailable) $('#music-btn').hidden = false;
-    if (withMusic && audioAvailable) audio.play();
+    if (audio.hasAny()) $('#music-btn').hidden = false;
+    // If entry music is already playing, crossfade into the main track.
+    // "Enter with music" starts the main track directly.
+    if (audio.isPlaying() || withMusic) audio.switchTo('main');
   },
   onOpening: () => {
     if (animated) playHeroIntro();
@@ -73,4 +85,5 @@ initWelcome({
 
 /* Make sure the hero is never left hidden if the intro cannot run. */
 if (!animated) document.documentElement.classList.remove('anim');
+
 

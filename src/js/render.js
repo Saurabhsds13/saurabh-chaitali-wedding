@@ -38,6 +38,7 @@ function welcome(d, wedding) {
     ${floralCorner('welcome__floral welcome__floral--tr')}
     ${floralCorner('welcome__floral welcome__floral--bl')}
     ${floralCorner('welcome__floral welcome__floral--br')}
+    <button type="button" class="welcome__music" id="welcome-music" aria-pressed="false" hidden>${icons.music}<span>Play music</span></button>
     <div class="welcome__content">
       <p class="welcome__shloka deva" lang="mr">${esc(w.shloka)}</p>
       <div class="welcome__ganesha">${ganesha}</div>
@@ -411,5 +412,6 @@ export function render(d) {
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 }
+
 
 

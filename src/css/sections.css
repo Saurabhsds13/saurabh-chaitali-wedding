@@ -1311,3 +1311,7 @@
 .chapter:last-child .chapter__dot { background: var(--gold); }
 .chapter__date { font-size: var(--fs-small); letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; color: var(--burgundy); }
 .chapter h4 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem); color: var(--burgundy); margin: 0 0 0.2rem; line-height: 1.15; }
+
+/* welcome-screen music toggle */
+.welcome__music { position: absolute; top: calc(1rem + env(safe-area-inset-top)); right: calc(1rem + env(safe-area-inset-right)); z-index: 2; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid var(--gold-line); border-radius: 999px; color: var(--ivory); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; background: color-mix(in srgb, var(--burgundy) 70%, transparent); transition: background 0.3s, color 0.3s; }
+.welcome__music:hover, .welcome__music[aria-pressed='true'] { background: var(--gold); color: var(--burgundy-deep); }
