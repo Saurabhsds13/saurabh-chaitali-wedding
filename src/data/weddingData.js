@@ -1,0 +1,261 @@
+﻿/**
+ * ─────────────────────────────────────────────────────────────────────────
+ *  SINGLE SOURCE OF TRUTH for the whole invitation.
+ *  Edit text, dates, venues, photos, audio and map links here only.
+ * ─────────────────────────────────────────────────────────────────────────
+ *
+ *  Photos live in  public/assets/images/<folder>/  and are referenced with
+ *  img('folder/filename.jpg').  If a file is missing, the site shows an
+ *  elegant placeholder instead of a broken image.
+ */
+
+const BASE = import.meta.env.BASE_URL; // './' – works on any GitHub Pages path
+const img = (path) => `${BASE}assets/images/${path}`;
+const media = (path) => `${BASE}assets/${path}`;
+
+export const weddingData = {
+  /* ── Page / sharing ─────────────────────────────────────────────────── */
+  meta: {
+    shareTitle: 'Saurabh & Chaitali | Wedding Invitation',
+    shareText:
+      'Saurabh & Chaitali joyfully invite you to celebrate their wedding on 2 January 2027.',
+  },
+
+  timezone: 'Asia/Kolkata',
+
+  couple: {
+    groom: 'Saurabh',
+    bride: 'Chaitali',
+    monogram: 'S & C',
+  },
+
+  /* ── 1. Welcome screen ──────────────────────────────────────────────── */
+  welcome: {
+    shloka: '॥ श्री गणेशाय नमः ॥',
+    eyebrow: 'A Celebration of Love',
+    tagline: 'Two Hearts. One Beautiful Beginning.',
+    enterLabel: 'Enter Invitation',
+    enterWithMusicLabel: 'Enter with music',
+  },
+
+  /* ── 2. Hero ────────────────────────────────────────────────────────── */
+  hero: {
+    image: img('hero/hero.jpg'),
+    alt: 'Saurabh and Chaitali together',
+    // CSS object-position: choose where the crop should focus (x y)
+    focusDesktop: '50% 30%',
+    focusMobile: '50% 25%',
+    lines: [
+      'Together with our families,',
+      'we joyfully invite you to celebrate our wedding.',
+    ],
+  },
+
+  /* ── 3. Our story  (placeholder copy – replace with your own words) ─── */
+  story: {
+    heading: 'OUR STORY',
+    subheading: 'Every beautiful story has a beginning.',
+    intro:
+      'Two families, two journeys, and one beautiful beginning. Here, in their own words, is a little about the two people at the heart of this celebration.',
+    people: [
+      {
+        name: 'Saurabh',
+        role: 'The Groom',
+        text: 'A few words about Saurabh will appear here: what he loves, what makes him smile, and what Chaitali admires most. Replace this paragraph in weddingData.js.',
+        photo: img('details/saurabh.jpg'),
+        alt: 'Portrait of Saurabh',
+      },
+      {
+        name: 'Chaitali',
+        role: 'The Bride',
+        text: 'A few words about Chaitali will appear here: her passions, her laughter, and what Saurabh treasures most. Replace this paragraph in weddingData.js.',
+        photo: img('details/chaitali.jpg'),
+        alt: 'Portrait of Chaitali',
+      },
+    ],
+    together: {
+      photo: img('details/together.jpg'),
+      alt: 'Saurabh and Chaitali together',
+      quote: 'Two hearts. One beautiful beginning.',
+    },
+    /*
+     * Optional milestones. Leave empty to hide. Example:
+     * { label: 'Chapter One', title: 'Your title', text: 'Your text…' }
+     */
+    chapters: [],
+  },
+
+  /* ── 4. Pre-wedding memories ────────────────────────────────────────── */
+  gallery: {
+    heading: 'THE BEGINNING OF FOREVER',
+    subheading: 'A few moments from the road that led us here.',
+    /*
+     * ratio: 'portrait' | 'tall' | 'square' | 'landscape' | 'wide'
+     * type : 'image' (default) or 'video' (add src + poster)
+     * Add, remove or reorder entries freely.
+     */
+    items: [
+      { src: img('prewedding/prewedding-01.jpg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '', ratio: 'portrait' },
+      { src: img('prewedding/prewedding-02.jpg'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '', ratio: 'landscape' },
+      { src: img('prewedding/prewedding-03.jpg'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '', ratio: 'square' },
+      { src: img('prewedding/prewedding-04.jpg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '', ratio: 'tall' },
+      { src: img('prewedding/prewedding-05.jpg'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '', ratio: 'landscape' },
+      { src: img('prewedding/prewedding-06.jpg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '', ratio: 'portrait' },
+      { src: img('prewedding/prewedding-07.jpg'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '', ratio: 'square' },
+      { src: img('prewedding/prewedding-08.jpg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '', ratio: 'portrait' },
+      // Video example (uncomment and add files):
+      // { type: 'video', src: media('video/prewedding.mp4'), poster: img('prewedding/video-poster.jpg'), alt: 'Pre-wedding film', caption: 'Our pre-wedding film', ratio: 'landscape' },
+    ],
+  },
+
+  /* ── 5. Timeline / events ───────────────────────────────────────────── */
+  timeline: {
+    heading: 'THE CELEBRATION',
+    subheading: 'Three days of rituals, music, laughter and togetherness.',
+  },
+
+  /*
+   * Every event lives here. The timeline, Haldi section, Wedding section and
+   * countdown all read from this list.
+   *
+   *  id          unique id (the Haldi & Wedding sections look up 'haldi' and 'wedding')
+   *  theme       'haldi' | 'wedding' | 'generic'
+   *  startsAt    ISO date-time WITH +05:30 offset (IST)
+   *  enabled     false = hidden. Flip to true after filling in details.
+   */
+  events: [
+    {
+      id: 'haldi',
+      enabled: true,
+      theme: 'haldi',
+      title: 'Haldi Ceremony',
+      startsAt: '2027-01-01T17:00:00+05:30',
+      venue: '',
+      location: 'Ner, Dhule, Maharashtra',
+      mapsUrl: 'https://share.google/F4Y3HyqaZgWL9AoRV',
+      description:
+        'A beautiful celebration of turmeric, laughter, traditions and togetherness.',
+    },
+    {
+      id: 'wedding',
+      enabled: true,
+      theme: 'wedding',
+      title: 'Wedding Ceremony',
+      startsAt: '2027-01-02T17:45:00+05:30',
+      venue: 'DDL Lawns & Gautala Lawns & Gautala Resort',
+      location: '',
+      mapsUrl: '',
+      description: 'Join us as we celebrate the beginning of our forever.',
+    },
+
+    /* Mehendi and Sangeet: same place as Haldi (Ner, Dhule). Descriptions left blank on purpose. */
+    {
+      id: 'mehendi',
+      enabled: true,
+      theme: 'generic',
+      title: 'Mehendi',
+      startsAt: '2026-12-31T18:00:00+05:30',
+      venue: '',
+      location: 'Ner, Dhule, Maharashtra',
+      mapsUrl: 'https://share.google/F4Y3HyqaZgWL9AoRV',
+      description: '',
+    },
+    {
+      id: 'sangeet',
+      enabled: true,
+      theme: 'generic',
+      title: 'Sangeet',
+      startsAt: '2026-12-31T18:00:00+05:30',
+      venue: '',
+      location: 'Ner, Dhule, Maharashtra',
+      mapsUrl: 'https://share.google/F4Y3HyqaZgWL9AoRV',
+      description: '',
+    },
+    // To add another function, copy an entry above, give it a unique id and set enabled: true.
+  ],
+  /* ── 6. Haldi section ───────────────────────────────────────────────── */
+  haldi: {
+    headingMain: 'HALDI',
+    headingSub: 'A LITTLE SUNSHINE BEFORE FOREVER',
+    photos: [
+      { src: img('haldi/haldi-01.jpg'), alt: 'Haldi celebration' },
+      { src: img('haldi/haldi-02.jpg'), alt: 'Haldi celebration' },
+      { src: img('haldi/haldi-03.jpg'), alt: 'Haldi celebration' },
+    ],
+  },
+
+  /* ── 7. Wedding section + location ──────────────────────────────────── */
+  wedding: {
+    heading: 'THE WEDDING',
+    shubhVivah: 'शुभविवाह',
+    venuePhoto: img('wedding/venue.jpg'),
+    venuePhotoAlt: 'The wedding venue',
+    location: {
+      heading: 'Find Us',
+      text: 'We would be honoured to have you with us. Directions will be shared here once the exact venue address is confirmed.',
+      /*
+       * Map destination (kept configurable on purpose):
+       *  1. mapsUrl  – paste a Google Maps "Share" link for the exact venue, OR
+       *  2. mapsQuery – an exact address / place name; a directions link is built from it.
+       * Leave both empty to show "Directions coming soon".
+       */
+      mapsUrl: 'https://share.google/srklEps6nts0QHmuk',
+      mapsQuery: '',
+    },
+  },
+
+  /* ── 8. Countdown ──────────────────────────────────────────────────── */
+  countdown: {
+    heading: 'COUNTING DOWN',
+    subheading: 'Until we begin our forever.',
+    targetEventId: 'wedding',
+    afterTitle: 'Today, we celebrate.',
+    afterLater: 'Thank you for celebrating with us.',
+  },
+
+  /* ── 9. Family invitation ──────────────────────────────────────────── */
+  family: {
+    heading: 'WITH LOVE AND BLESSINGS',
+    lines: [
+      'Together with our families, we invite you to be part of our special celebration.',
+      'Your presence and blessings will make our wedding even more memorable.',
+    ],
+    signOff: 'With love,',
+    /*
+     * Optional: list family names / hosts. Leave members empty to hide.
+     * { title: 'Family of Saurabh', members: ['Name', 'Name'] }
+     */
+    families: [
+      { title: 'Family of Saurabh', members: [] },
+      { title: 'Family of Chaitali', members: [] },
+    ],
+  },
+
+  /* ── 10. Final thank you ───────────────────────────────────────────── */
+  final: {
+    heading: 'THE BEGINNING OF FOREVER',
+    thanks: 'Thank you for being part of our journey.',
+    signOff: 'With love,',
+    photo: img('wedding/final.jpg'),
+    photoAlt: 'Saurabh and Chaitali',
+  },
+
+  /* ── Audio ─────────────────────────────────────────────────────────── */
+  audio: {
+    src: media('audio/wedding-music.mp3'),
+    volume: 0.5,
+    label: 'Wedding music',
+  },
+
+  /* ── Navigation ────────────────────────────────────────────────────── */
+  nav: [
+    { label: 'Home', target: 'home' },
+    { label: 'Our Story', target: 'story' },
+    { label: 'Memories', target: 'memories' },
+    { label: 'Timeline', target: 'timeline' },
+    { label: 'Haldi', target: 'haldi' },
+    { label: 'Wedding', target: 'wedding' },
+    { label: 'Location', target: 'location' },
+  ],
+};
+

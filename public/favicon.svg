@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#541C30"/>
+  <g fill="none" stroke="#B99A62" stroke-width="2" stroke-linecap="round">
+    <path d="M32 14c4 7 4 14 0 22-4-8-4-15 0-22Z"/>
+    <path d="M32 36c-9-1-15-7-16-15 8 1 14 6 16 15Zm0 0c9-1 15-7 16-15-8 1-14 6-16 15Z"/>
+    <path d="M18 44h28"/>
+  </g>
+  <text x="32" y="56" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#F8F5EF">S &amp; C</text>
+</svg>

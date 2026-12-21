@@ -1,0 +1,207 @@
+/* Mobile-first: base styles target phones. Enhancements below. */
+
+/* ≥ 30em (480px) large phones */
+@media (min-width: 30em) {
+  .gallery {
+    column-gap: 1rem;
+  }
+  .gallery__item {
+    margin-bottom: 1rem;
+  }
+}
+
+/* ≥ 48em (768px) tablets */
+@media (min-width: 48em) {
+  .hero__media img {
+    object-position: var(--focus-d);
+  }
+
+  .story__people {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+  .person--2 {
+    margin-top: 6rem;
+  }
+  .story__together {
+    max-width: 62rem;
+    margin-inline: auto;
+  }
+  .story__together .photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  .gallery {
+    columns: 3;
+    column-gap: 1.25rem;
+  }
+  .gallery__item {
+    margin-bottom: 1.25rem;
+  }
+  /* gentle vertical stagger gives the asymmetric, editorial rhythm */
+  .gallery__item:nth-child(3n + 2) {
+    margin-top: 3.5rem;
+  }
+
+  .details {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 2rem;
+  }
+  .haldi__photos {
+    gap: 1.5rem;
+  }
+
+  .cd {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .cd__unit + .cd__sep + .cd__unit::before {
+    content: '';
+    position: absolute;
+    left: -0.5rem;
+    top: 18%;
+    height: 40%;
+    width: 1px;
+    background: var(--gold-soft);
+  }
+
+  .family__list {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .location {
+    grid-template-columns: 22rem 1fr;
+    gap: 5rem;
+    justify-items: start;
+    max-width: 58rem;
+    margin-inline: auto;
+  }
+  .location__text {
+    justify-items: start;
+    text-align: left;
+  }
+  .location__text .ornament {
+    margin-left: -0.2rem;
+  }
+}
+
+/* ≥ 62em (992px) desktop: editorial alternating timeline + inline nav */
+@media (min-width: 62em) {
+  .site-nav {
+    display: block;
+  }
+  .menu-toggle {
+    display: none;
+  }
+  .mobile-menu {
+    display: none;
+  }
+
+  .timeline {
+    padding-left: 0;
+    gap: 5rem;
+  }
+  .timeline__line {
+    left: 50%;
+  }
+  .tl-item {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5rem;
+    align-items: center;
+  }
+  .tl-dot {
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .tl-item.is-left .tl-date {
+    grid-column: 1;
+    grid-row: 1;
+    justify-items: end;
+    text-align: right;
+  }
+  .tl-item.is-left .tl-card {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .tl-item.is-right .tl-date {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .tl-item.is-right .tl-card {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .tl-card {
+    padding: 2.2rem 2.2rem;
+  }
+
+  .wedding__feather {
+    display: block;
+  }
+  .person--2 {
+    margin-top: 8rem;
+  }
+  .haldi__photos {
+    grid-template-columns: 1fr 1.15fr 1fr;
+    max-width: 62rem;
+    margin-inline: auto;
+  }
+}
+
+/* ≥ 90em (1440px) large desktops */
+@media (min-width: 90em) {
+  :root {
+    --container: 82rem;
+  }
+  .gallery {
+    column-gap: 1.5rem;
+  }
+}
+
+/* very small phones (≤ 360px) */
+@media (max-width: 22.5em) {
+  .btn {
+    padding-inline: 1.4rem;
+    letter-spacing: 0.12em;
+  }
+  .wedding__arch-content {
+    padding-inline: 1.8rem;
+  }
+}
+
+/* short landscape phones */
+@media (max-height: 30em) and (orientation: landscape) {
+  .welcome__content {
+    grid-template-columns: auto 1fr;
+    column-gap: 2rem;
+    text-align: left;
+    justify-items: start;
+    max-width: 48rem;
+  }
+  .welcome__ganesha {
+    grid-row: 1 / span 7;
+    width: 7rem;
+  }
+  .welcome__floral {
+    opacity: 0.3;
+  }
+  .hero {
+    min-height: 40rem;
+  }
+}
+
+/* print: show something sensible if someone prints the invitation */
+@media print {
+  .welcome,
+  .site-header,
+  .floating,
+  .scroll-cue {
+    display: none !important;
+  }
+}

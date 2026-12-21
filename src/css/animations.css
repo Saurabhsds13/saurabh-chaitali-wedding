@@ -1,0 +1,69 @@
+/* Elements are hidden before they reveal ONLY when GSAP is running
+   (the `anim` class is added by JS) and motion is allowed.
+   Without JS, or with reduced motion, everything is simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .anim [data-reveal],
+  .anim [data-final],
+  .anim .hero__invite,
+  .anim .hero__date,
+  .anim .hero__amp,
+  .anim .scroll-cue,
+  .anim .site-header,
+  .anim .final__lotus {
+    opacity: 0;
+  }
+  .anim .hero__names {
+    opacity: 0;
+  }
+
+  /* hero scroll cue: one slow, quiet line */
+  .scroll-cue i {
+    animation: cue 2.6s var(--ease) infinite;
+  }
+  @keyframes cue {
+    0% { transform: scaleY(0); opacity: 0; }
+    35% { opacity: 1; }
+    70% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
+  }
+
+  /* music equaliser */
+  .fab--music.is-playing .eq i {
+    animation: eq 1.1s ease-in-out infinite;
+  }
+  .fab--music.is-playing .eq i:nth-child(2) { animation-delay: -0.4s; }
+  .fab--music.is-playing .eq i:nth-child(3) { animation-delay: -0.8s; }
+  .fab--music.is-playing .eq i:nth-child(4) { animation-delay: -0.2s; }
+  @keyframes eq {
+    0%, 100% { transform: scaleY(0.25); }
+    50% { transform: scaleY(1); }
+  }
+}
+
+/* sunlight drift on Haldi (very slow) */
+@media (prefers-reduced-motion: no-preference) {
+  .haldi__sun {
+    animation: sun 14s ease-in-out infinite alternate;
+  }
+  @keyframes sun {
+    from { opacity: 0.75; }
+    to { opacity: 1; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .petal,
+  .final__sparkles {
+    display: none;
+  }
+}

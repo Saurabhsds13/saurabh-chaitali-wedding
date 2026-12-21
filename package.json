@@ -1,0 +1,20 @@
+{
+  "name": "saurabh-chaitali-wedding",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Wedding invitation microsite for Saurabh & Chaitali",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "images": "node scripts/optimize-images.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "vite": "^8.4.5"
+  }
+}
