@@ -118,11 +118,14 @@ function story(d) {
     )
     .join('');
   const chapters = s.chapters.length
-    ? `<ol class="chapters">${s.chapters
-        .map(
-          (c) => `<li data-reveal><p class="eyebrow">${esc(c.label)}</p><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></li>`,
-        )
-        .join('')}</ol>`
+    ? `<div class="chapters-wrap">
+        <h3 class="chapters-title" data-reveal>${esc(s.chaptersHeading || '')}</h3>
+        <ol class="chapters">${s.chapters
+          .map(
+            (c) => `<li class="chapter" data-reveal><span class="chapter__dot" aria-hidden="true"></span><p class="chapter__date">${esc(c.label)}</p><div class="chapter__body"><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p></div></li>`,
+          )
+          .join('')}</ol>
+      </div>`
     : '';
   return `
   <section class="section story" id="story" aria-labelledby="story-title">
@@ -408,4 +411,5 @@ export function render(d) {
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 }
+
 

@@ -487,18 +487,6 @@
   margin-top: 1.4rem;
   text-wrap: balance;
 }
-.chapters {
-  display: grid;
-  gap: 2.5rem;
-  margin-top: 4rem;
-}
-.chapters li {
-  max-width: 36rem;
-  margin-inline: auto;
-  text-align: center;
-  display: grid;
-  gap: 0.6rem;
-}
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    4. MEMORIES / GALLERY
@@ -1310,3 +1298,16 @@
 .btn--burgundy { background: var(--burgundy); color: var(--ivory); border-color: var(--burgundy); }
 .btn--burgundy:hover { background: transparent; color: var(--burgundy); }
 
+
+
+
+/* story: how it came together */
+.chapters-wrap { max-width: 40rem; margin: clamp(4rem, 9vw, 7rem) auto 0; }
+.chapters-title { text-align: center; font-style: italic; margin-bottom: 3rem; }
+.chapters { position: relative; display: grid; gap: 2.4rem; padding-left: 1.8rem; }
+.chapters::before { content: ''; position: absolute; left: 0.3rem; top: 0.6rem; bottom: 0.6rem; width: 1px; background: var(--gold-line); }
+.chapter { position: relative; display: grid; gap: 0.35rem; }
+.chapter__dot { position: absolute; left: -1.8rem; top: 0.4rem; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--ivory); border: 1px solid var(--gold); }
+.chapter:last-child .chapter__dot { background: var(--gold); }
+.chapter__date { font-size: var(--fs-small); letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; color: var(--burgundy); }
+.chapter h4 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem); color: var(--burgundy); margin: 0 0 0.2rem; line-height: 1.15; }

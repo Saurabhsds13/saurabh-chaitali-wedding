@@ -55,7 +55,7 @@ Use music you own or that is properly licensed (royalty-free or Creative Commons
 
 ### Editing the timeline / adding functions
 Events live in `events`. The timeline, Haldi section, Wedding section and countdown all read from that list.
-Mehendi and Sangeet (31 December 2026, 6:00 PM, Ner, Dhule) are already listed. To add another function, copy an entry, give it a unique `id` and fill in `startsAt` (for example `'2027-01-01T11:00:00+05:30'`), `venue`, `location`, `mapsUrl` and `description`. Events sort by date automatically.
+Mehendi & Sangeet (31 December 2026, 6:00 PM, Ner, Dhule) are already listed. To add another function, copy an entry, give it a unique `id` and fill in `startsAt` (for example `'2027-01-01T11:00:00+05:30'`), `venue`, `location`, `mapsUrl` and `description`. Events sort by date automatically.
 
 ### Changing venue information
 - Wedding venue text: `events` → the `wedding` entry (`venue`, `location`).
@@ -115,4 +115,5 @@ src/
 - **No JS animation dependency:** content is only hidden before reveal while GSAP is running. If animation fails, the page remains fully readable.
 - Icons are inlined [Lucide](https://lucide.dev) SVGs, so there is no extra icon library.
 - Fonts (Cormorant Garamond, Manrope, Noto Serif Devanagari) load from Google Fonts. Text shows in fallback serif/sans fonts until they arrive.
+
 

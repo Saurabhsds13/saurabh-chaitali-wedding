@@ -51,24 +51,24 @@ export const weddingData = {
     ],
   },
 
-  /* ── 3. Our story  (placeholder copy – replace with your own words) ─── */
+  /* ── 3. Our story   ─── */
   story: {
     heading: 'OUR STORY',
     subheading: 'Every beautiful story has a beginning.',
     intro:
-      'Two families, two journeys, and one beautiful beginning. Here, in their own words, is a little about the two people at the heart of this celebration.',
+      'Two families, two journeys, and one beautiful beginning. Here is a little about the two people at the heart of this celebration.',
     people: [
       {
         name: 'Saurabh',
         role: 'The Groom',
-        text: 'A few words about Saurabh will appear here: what he loves, what makes him smile, and what Chaitali admires most. Replace this paragraph in weddingData.js.',
+        text: 'Saurabh is a software engineer who loves to travel, click photographs and play badminton. He is the more practical one of the two, and good food and a good cup of coffee will always make him smile. Chaitali admires his clear communication and his positive outlook on everything.',
         photo: img('details/saurabh.jpg'),
         alt: 'Portrait of Saurabh',
       },
       {
         name: 'Chaitali',
         role: 'The Bride',
-        text: 'A few words about Chaitali will appear here: her passions, her laughter, and what Saurabh treasures most. Replace this paragraph in weddingData.js.',
+        text: 'Chaitali is a software engineer too. She loves reading, crafting, drawing and painting. She is the more emotional one of the two, and Saurabh treasures her innocence and how readily she accepts things.',
         photo: img('details/chaitali.jpg'),
         alt: 'Portrait of Chaitali',
       },
@@ -76,13 +76,45 @@ export const weddingData = {
     together: {
       photo: img('details/together.jpg'),
       alt: 'Saurabh and Chaitali together',
-      quote: 'Two hearts. One beautiful beginning.',
+      quote: 'A practical mind, an emotional heart, and one beautiful beginning.',
     },
     /*
      * Optional milestones. Leave empty to hide. Example:
      * { label: 'Chapter One', title: 'Your title', text: 'Your text…' }
      */
-    chapters: [],
+    chaptersHeading: 'How it all came together',
+    chapters: [
+      {
+        label: '28 June 2026',
+        title: 'The first meeting',
+        text: 'Saurabh and Chaitali met for the first time at her home, the way many lovely stories begin: an arranged meeting between two families.',
+      },
+      {
+        label: '11 July 2026',
+        title: 'Coffee, and clarity',
+        text: 'Just the two of them, over a cup of coffee. By the end of it, Chaitali felt a quiet clarity that he was the one.',
+      },
+      {
+        label: '16 August 2026',
+        title: 'Families meet',
+        text: 'Both families came together, and two households slowly started to feel like one.',
+      },
+      {
+        label: '24 October 2026',
+        title: 'The engagement',
+        text: 'The day it became official, with blessings from everyone who matters most.',
+      },
+      {
+        label: 'Then came the shopping',
+        title: 'Mumbai to Pune, and back',
+        text: 'Saurabh lives in Mumbai and Chaitali in Pune, so wedding shopping turned into a little road-trip story. First Saurabh travelled to Pune for his shopping, then Chaitali came to Mumbai for hers.',
+      },
+      {
+        label: 'Now',
+        title: 'The big day is almost here',
+        text: 'And now the wedding is just around the corner. We cannot wait to celebrate it with you.',
+      },
+    ],
   },
 
   /* ── 4. Pre-wedding memories ────────────────────────────────────────── */
@@ -148,23 +180,12 @@ export const weddingData = {
       description: 'Join us as we celebrate the beginning of our forever.',
     },
 
-    /* Mehendi and Sangeet: same place as Haldi (Ner, Dhule). Descriptions left blank on purpose. */
+    /* Mehendi & Sangeet: same place as Haldi (Ner, Dhule). Descriptions left blank on purpose. */
     {
-      id: 'mehendi',
+      id: 'mehendi-sangeet',
       enabled: true,
       theme: 'generic',
-      title: 'Mehendi',
-      startsAt: '2026-12-31T18:00:00+05:30',
-      venue: '',
-      location: 'Ner, Dhule, Maharashtra',
-      mapsUrl: 'https://share.google/F4Y3HyqaZgWL9AoRV',
-      description: '',
-    },
-    {
-      id: 'sangeet',
-      enabled: true,
-      theme: 'generic',
-      title: 'Sangeet',
+      title: 'Mehendi & Sangeet',
       startsAt: '2026-12-31T18:00:00+05:30',
       venue: '',
       location: 'Ner, Dhule, Maharashtra',
@@ -258,4 +279,8 @@ export const weddingData = {
     { label: 'Location', target: 'location' },
   ],
 };
+
+
+
+
 
