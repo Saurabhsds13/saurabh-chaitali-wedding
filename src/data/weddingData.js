@@ -154,11 +154,13 @@ export const weddingData = {
    *  theme       'haldi' | 'wedding' | 'generic'
    *  startsAt    ISO date-time WITH +05:30 offset (IST)
    *  enabled     false = hidden. Flip to true after filling in details.
+ *  durationMinutes  (optional) length used for 'Add to calendar' (default 180)
    */
   events: [
     {
       id: 'haldi',
       enabled: true,
+      durationMinutes: 180,
       theme: 'haldi',
       title: 'Haldi Ceremony',
       startsAt: '2027-01-01T17:00:00+05:30',
@@ -171,6 +173,7 @@ export const weddingData = {
     {
       id: 'wedding',
       enabled: true,
+      durationMinutes: 240,
       theme: 'wedding',
       title: 'Wedding Ceremony',
       startsAt: '2027-01-02T17:45:00+05:30',
@@ -184,6 +187,7 @@ export const weddingData = {
     {
       id: 'mehendi-sangeet',
       enabled: true,
+      durationMinutes: 240,
       theme: 'generic',
       title: 'Mehendi & Sangeet',
       startsAt: '2026-12-31T18:00:00+05:30',
@@ -284,6 +288,7 @@ export const weddingData = {
     { label: 'Location', target: 'location' },
   ],
 };
+
 
 
 

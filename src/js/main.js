@@ -11,6 +11,7 @@ import { initNavigation } from './navigation.js';
 import { initCountdown } from './countdown.js';
 import { initAudio } from './audio.js';
 import { initGallery } from './gallery.js';
+import { initCalendar } from './calendar.js';
 import { initAnimations, playHeroIntro } from './animations.js';
 import { initWelcome } from './welcome.js';
 
@@ -37,6 +38,7 @@ $$('img', app).forEach((img) => img.complete && img.naturalWidth === 0 && img.ge
 initNavigation(data.meta);
 initCountdown(data);
 initGallery(data.gallery);
+initCalendar(data);
 const animated = initAnimations();
 /* Only offer music controls when the MP3 has actually been added. */
 const hasAudio = async (src) => {
@@ -85,5 +87,6 @@ initWelcome({
 
 /* Make sure the hero is never left hidden if the intro cannot run. */
 if (!animated) document.documentElement.classList.remove('anim');
+
 
 

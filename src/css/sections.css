@@ -1315,3 +1315,17 @@
 /* welcome-screen music toggle */
 .welcome__music { position: absolute; top: calc(1rem + env(safe-area-inset-top)); right: calc(1rem + env(safe-area-inset-right)); z-index: 2; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid var(--gold-line); border-radius: 999px; color: var(--ivory); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; background: color-mix(in srgb, var(--burgundy) 70%, transparent); transition: background 0.3s, color 0.3s; }
 .welcome__music:hover, .welcome__music[aria-pressed='true'] { background: var(--gold); color: var(--burgundy-deep); }
+
+/* add to calendar */
+.cal { justify-self: start; }
+.cal summary { display: inline-flex; align-items: center; gap: 0.5rem; list-style: none; cursor: pointer; font-size: var(--fs-small); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; padding: 0.55rem 0; color: var(--burgundy); border-bottom: 1px solid var(--gold); }
+.cal summary::-webkit-details-marker { display: none; }
+.cal summary .icon { width: 1em; height: 1em; color: var(--gold); }
+.cal__menu { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
+.cal__menu a, .cal__menu button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid var(--gold-line); border-radius: 999px; font-size: 0.82rem; text-decoration: none; color: inherit; transition: background 0.3s, color 0.3s; }
+.cal__menu a:hover, .cal__menu button:hover { background: var(--gold); color: var(--burgundy-deep); }
+.tl-item--wedding .cal summary, .cal--light summary { color: var(--ivory); }
+.cal--light { margin-top: 0.4rem; justify-self: center; }
+.cal--light .cal__menu { justify-content: center; }
+.haldi__cal { display: flex; justify-content: center; margin: -1.5rem 0 clamp(3rem, 7vw, 5rem); }
+.timeline__all { display: flex; justify-content: center; margin-top: clamp(3rem, 7vw, 5rem); }

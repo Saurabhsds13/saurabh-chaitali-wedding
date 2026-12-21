@@ -1,4 +1,5 @@
 ﻿import { esc, formatDate, formatTime, dateParts } from './utils.js';
+import { activeEvents, eventInfo, googleUrl } from './calendar.js';
 import { icons, sprite, use, ganesha, floralCorner, garland, templeArch } from './art.js';
 
 /* ── helpers ──────────────────────────────────────────────────────────── */
@@ -18,13 +19,17 @@ const mapsHref = (loc) => {
   return '';
 };
 
-const activeEvents = (d) =>
-  d.events
-    .filter((e) => e.enabled && e.startsAt)
-    .sort((a, b) => new Date(a.startsAt) - new Date(b.startsAt));
-
 const eventById = (d, id) => d.events.find((e) => e.id === id && e.enabled && e.startsAt);
 
+/** "Add to calendar" menu (Google link + .ics download) */
+const calMenu = (d, e, cls = '') => `
+  <details class="cal ${cls}">
+    <summary>${icons.calendar}<span>Add to calendar</span></summary>
+    <div class="cal__menu">
+      <a href="${esc(googleUrl(eventInfo(d, e)))}" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+      <button type="button" data-ics="${esc(e.id)}">Apple Calendar</button>
+    </div>
+  </details>`;
 /* ── sections ─────────────────────────────────────────────────────────── */
 function welcome(d, wedding) {
   const w = d.welcome;
@@ -193,7 +198,7 @@ function memories(d) {
   </div>`;
 }
 
-function eventCard(e, i) {
+function eventCard(d, e, i) {
   const dp = dateParts(e.startsAt);
   const place = [e.venue, e.location].filter(Boolean).join(', ');
   const target = e.theme === 'haldi' ? 'haldi' : e.theme === 'wedding' ? 'wedding' : '';
@@ -215,6 +220,7 @@ function eventCard(e, i) {
       ${e.description ? `<p>${esc(e.description)}</p>` : ''}
       ${target ? `<a class="text-link" href="#${target}" data-nav="${target}">View details</a>` : ''}
       ${e.mapsUrl ? `<a class="text-link text-link--map" href="${esc(e.mapsUrl)}" target="_blank" rel="noopener noreferrer">Get directions</a>` : ''}
+      ${calMenu(d, e)}
     </article>
   </li>`;
 }
@@ -230,8 +236,9 @@ function timeline(d) {
       </header>
       <ol class="timeline" id="timeline-list">
         <span class="timeline__line" aria-hidden="true"><i class="timeline__progress"></i></span>
-        ${activeEvents(d).map(eventCard).join('')}
+        ${activeEvents(d).map((e, i) => eventCard(d, e, i)).join('')}
       </ol>
+      <p class="timeline__all" data-reveal><button type="button" class="btn btn--burgundy" data-ics="all">${icons.calendar}<span>Save all the dates</span></button></p>
     </div>
   </section>`;
 }
@@ -261,6 +268,7 @@ function haldi(d) {
       </dl>
       <p class="haldi__desc" data-reveal>${esc(e.description)}</p>
       ${e.mapsUrl ? `<p class="haldi__actions" data-reveal><a class="btn btn--burgundy" href="${esc(e.mapsUrl)}" target="_blank" rel="noopener noreferrer">${icons.navigation}<span>Get directions</span></a></p>` : ''}
+      <div class="haldi__cal" data-reveal>${calMenu(d, e)}</div>
       <div class="haldi__photos">${photos}</div>
     </div>
   </section>`;
@@ -292,6 +300,7 @@ function wedding(d) {
           <p class="wedding__time">${esc(formatTime(e.startsAt))}</p>
           <p class="wedding__venue">${esc(e.venue.toUpperCase())}</p>
           <p class="wedding__desc">${esc(e.description)}</p>
+          ${calMenu(d, e, 'cal--light')}
         </div>
       </div>
 
@@ -412,6 +421,8 @@ export function render(d) {
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 }
+
+
 
 
 
