@@ -70,9 +70,9 @@ Mehendi & Sangeet (31 December 2026, 6:00 PM, Ner, Dhule) are already listed. To
 
 ## Deploy to GitHub Pages
 
-1. Create a GitHub repository and push this project to the `main` branch.
+1. Create a GitHub repository and push this project to the `master` (or `main`) branch.
 2. In the repo, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-3. Push to `main`. The workflow in `.github/workflows/deploy.yml` builds the site and publishes it.
+3. Push to `master` or `main`. The workflow in `.github/workflows/deploy.yml` builds the site and publishes it.
 4. Your invitation will be at `https://<username>.github.io/<repo-name>/`.
 
 The build uses relative asset paths (`base: './'`), so it works at any URL path. Every section is an in-page anchor (`/#wedding`), so refreshing or opening a section link directly works.
@@ -115,5 +115,6 @@ src/
 - **No JS animation dependency:** content is only hidden before reveal while GSAP is running. If animation fails, the page remains fully readable.
 - Icons are inlined [Lucide](https://lucide.dev) SVGs, so there is no extra icon library.
 - Fonts (Cormorant Garamond, Manrope, Noto Serif Devanagari) load from Google Fonts. Text shows in fallback serif/sans fonts until they arrive.
+
 
 
