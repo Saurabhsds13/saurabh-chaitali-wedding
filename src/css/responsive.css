@@ -49,6 +49,10 @@
     align-items: start;
     gap: 2rem;
   }
+  .travel__routes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
   .haldi__photos {
     gap: 1.5rem;
   }
@@ -182,6 +186,9 @@
 
   .wedding__feather {
     display: block;
+  }
+  .wedding__arch {
+    width: min(100%, 34rem);
   }
   .person--2 {
     margin-top: 8rem;

@@ -14,7 +14,10 @@
   .anim .hero__amp,
   .anim .scroll-cue,
   .anim .site-header,
-  .anim .final__lotus {
+  .anim .final__lotus,
+  .anim .wedding__arch,
+  .anim .wedding__mandala,
+  .anim .wedding__arch-content > * {
     opacity: 0;
   }
   .anim .hero__names {
@@ -70,6 +73,35 @@
   }
 }
 
+/* wedding: royal ambience (mandala halo, shimmering शुभ विवाह, swaying toran) */
+@media (prefers-reduced-motion: no-preference) {
+  .wedding__mandala {
+    animation: spin 150s linear infinite;
+  }
+  .wedding__deva {
+    animation: deva-shine 9s ease-in-out infinite;
+  }
+  .wedding .garland {
+    transform-origin: 50% 0;
+    animation: toran-sway 7s ease-in-out infinite alternate;
+  }
+  .wedding__glow {
+    animation: glow-breathe 12s ease-in-out infinite alternate;
+  }
+  @keyframes deva-shine {
+    0%, 20% { background-position: 100% 0; }
+    60%, 100% { background-position: 0% 0; }
+  }
+  @keyframes toran-sway {
+    from { transform: rotate(-0.7deg); }
+    to { transform: rotate(0.7deg); }
+  }
+  @keyframes glow-breathe {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -82,7 +114,8 @@
     transition-duration: 0.001ms !important;
   }
   .petal,
-  .final__sparkles {
+  .final__sparkles,
+  .wedding__dust {
     display: none;
   }
 }

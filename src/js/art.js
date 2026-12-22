@@ -21,6 +21,9 @@ export const icons = {
   calendar: icon('<path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/>'),
   music: icon('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'),
   navigation: icon('<polygon points="3 11 22 2 13 21 11 13 3 11"/>'),
+  phone: icon('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/>'),
+  whatsapp: icon('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.2 7.1c.5-.5 1.3-.5 1.8 0l1 .9c.4.4.4 1.1 0 1.5l-.6.6c.6 1 1.4 1.8 2.4 2.4l.6-.6c.4-.4 1.1-.4 1.5 0l.9 1c.5.5.5 1.3 0 1.8-.5.6-1.2 1-2 1-2.5-.3-4.9-2.2-6.3-4.5-.4-.7-.6-1.5-.5-2.3 0-.8.4-1.4 1.2-1.9Z"/>'),
+  home: icon('<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/>'),
 };
 
 /* â”€â”€ Sprite: reusable motifs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
@@ -132,7 +135,7 @@ export const floralCorner = (cls = '') => `
 </svg>`;
 
 /* â”€â”€ Marigold garland (toran) for the Haldi section â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-export const garland = () => {
+export const garland = (cls = '') => {
   const n = 13;
   const flowers = Array.from({ length: n }, (_, i) => {
     const x = 40 + (i * (1120 / (n - 1)));
@@ -145,7 +148,7 @@ export const garland = () => {
       <use class="garland__flower garland__flower--top" href="#marigold" x="${x - 14}" y="${y - 14}" width="28" height="28"/>`;
   }).join('');
   return `
-  <svg class="garland" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+  <svg class="garland ${cls}" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
     <path class="garland__line" d="M0 30 Q600 108 1200 30" fill="none"/>
     ${flowers}
   </svg>`;
@@ -154,10 +157,10 @@ export const garland = () => {
 /* â”€â”€ Temple / mandapa arch frame â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 export const templeArch = `
 <svg class="temple-arch" viewBox="0 0 320 420" fill="none" stroke="currentColor" stroke-width="1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-  <path d="M10 420V170C10 110 70 84 160 12c90 72 150 98 150 158v250"/>
-  <path d="M26 420V176C26 124 78 100 160 36c82 64 134 88 134 140v244"/>
-  <path d="M160 2v10M154 12h12"/>
-  <circle cx="160" cy="2" r="2"/>
+  <path pathLength="1" d="M10 420V170C10 110 70 84 160 12c90 72 150 98 150 158v250"/>
+  <path pathLength="1" d="M26 420V176C26 124 78 100 160 36c82 64 134 88 134 140v244"/>
+  <path pathLength="1" d="M160 2v10M154 12h12"/>
+  <circle pathLength="1" cx="160" cy="2" r="2"/>
 </svg>`;
 
 

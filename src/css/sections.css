@@ -1092,9 +1092,13 @@
    7. WEDDING
    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 .wedding {
-  background: var(--burgundy);
+  background:
+    radial-gradient(ellipse 75% 42% at 50% 0%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 72%),
+    radial-gradient(ellipse 90% 55% at 50% 108%, color-mix(in srgb, #000 38%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--burgundy), var(--burgundy-deep) 92%);
   color: var(--ivory);
   overflow: hidden;
+  padding-top: clamp(8rem, 18vw, 13rem);
 }
 .wedding__pattern {
   position: absolute;
@@ -1152,7 +1156,7 @@
   justify-items: center;
   gap: 1.1rem;
   text-align: center;
-  padding: 6.5rem 2.6rem 3rem;
+  padding: 7.5rem 2.6rem 3rem;
   color: var(--ivory);
 }
 .wedding__date {
@@ -1477,4 +1481,314 @@
   .chapter:nth-child(odd)::after { right: -3rem; }
   .chapter:nth-child(even)::after { left: -3rem; }
   .chapter p:last-child { font-size: var(--fs-body); }
+}
+
+/* ── Royal wedding upgrades: toran, masthead, arch plaque, ambience ──── */
+
+/* toran (garland) hung at the very top, gold instead of turmeric */
+.wedding .garland {
+  z-index: 2;
+}
+.wedding .garland__line,
+.wedding .garland__string {
+  stroke: var(--gold);
+  opacity: 0.7;
+}
+.wedding .garland__flower {
+  fill: color-mix(in srgb, var(--gold) 26%, transparent);
+  stroke: var(--gold);
+}
+
+/* candle-lit gold ambience */
+.wedding__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 55% 38% at 50% 34%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 26% at 50% 78%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.wedding__dust {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.wedding__dust i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+  opacity: 0;
+}
+
+/* masthead: transliteration, shimmering Devanagari, flanked title */
+.wedding__eyebrow {
+  color: var(--gold);
+  letter-spacing: 0.34em;
+}
+.wedding__deva {
+  font-size: clamp(2.2rem, 1.4rem + 4vw, 4rem);
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  background: linear-gradient(105deg, var(--burgundy) 0%, var(--gold) 30%, var(--champagne) 50%, var(--gold) 70%, var(--burgundy) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.wedding__flourish {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--gold);
+}
+.wedding__flourish .ornament {
+  width: 4.5rem;
+  height: 3rem;
+}
+.wedding__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  color: var(--ivory);
+  letter-spacing: 0.18em;
+  margin-inline: auto;
+}
+.wedding__title .rule:first-child {
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.wedding__title .rule:last-child {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.wedding__sub {
+  color: color-mix(in srgb, var(--ivory) 78%, transparent);
+}
+
+/* arch: rotating mandala halo behind the plaque */
+.wedding__arch {
+  z-index: 1;
+}
+.wedding__mandala {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  translate: -50% 0;
+  width: min(72%, 17rem);
+  aspect-ratio: 1;
+  color: var(--gold);
+  opacity: 0.14;
+  pointer-events: none;
+}
+.wedding__mandala .art {
+  width: 100%;
+  height: 100%;
+  stroke-width: 0.8;
+}
+
+/* wax-seal style monogram at the crown of the arch */
+.wedding__monogram {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.4rem;
+  padding: 0.5rem 1.4rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  background: color-mix(in srgb, var(--burgundy-deep) 65%, transparent);
+  box-shadow: 0 0 1.4rem color-mix(in srgb, var(--gold) 28%, transparent);
+}
+.wedding__muhurat {
+  color: var(--gold);
+  letter-spacing: 0.4em;
+}
+.wedding__time {
+  text-shadow: 0 0 1.6rem color-mix(in srgb, var(--gold) 30%, transparent);
+}
+.wedding__blessing {
+  font-size: clamp(1.2rem, 1rem + 1vw, 1.7rem);
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  margin-top: 0.4rem;
+}
+
+/* sprig divider between the arch and the location block */
+.wedding__divider {
+  display: flex;
+  justify-content: center;
+  margin: clamp(0.5rem, 4vw, 2rem) 0 clamp(3rem, 7vw, 5rem);
+  color: var(--gold);
+  opacity: 0.9;
+}
+.wedding__sprig {
+  width: min(16rem, 70vw);
+  height: auto;
+  aspect-ratio: 3 / 1;
+}
+
+/* location block: photo gently lifts as you hover the panel */
+.location {
+  transition: none;
+}
+.location__photo {
+  transition: transform 0.9s var(--ease), box-shadow 0.9s var(--ease);
+}
+.location:hover .location__photo,
+.location:focus-within .location__photo {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 1px var(--gold-soft), 0 0 0 10px var(--burgundy), 0 0 0 11px var(--gold), 0 1.6rem 3rem -1rem rgb(0 0 0 / 0.45);
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   7b. TRAVEL & STAY + CONTACT
+   ═════════════════════════════════════════════════════════════════════ */
+.travel {
+  background: var(--ivory);
+}
+.travel__routes {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+.travel__route {
+  display: grid;
+  gap: 1rem;
+  padding: 1.8rem 1.6rem;
+  background: var(--champagne);
+  border-top: 2px solid var(--gold);
+}
+.travel__route-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.travel__route-head .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--gold);
+}
+.travel__route-head h3 {
+  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem);
+  font-style: italic;
+  color: var(--burgundy);
+}
+.travel__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2.5rem;
+}
+.travel__fact {
+  display: grid;
+  gap: 0.2rem;
+}
+.travel__fact strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem);
+  letter-spacing: 0.06em;
+  color: var(--burgundy);
+  line-height: 1.1;
+}
+.travel__fact > span {
+  font-size: var(--fs-small);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.travel__note {
+  color: var(--charcoal);
+}
+.travel__route .text-link {
+  justify-self: start;
+  color: var(--burgundy);
+}
+
+/* stay card */
+.travel__stay {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  text-align: center;
+  padding: 2.2rem 1.8rem;
+  background: var(--ivory);
+  border: 1px solid var(--gold-soft);
+  border-top: 2px solid var(--gold);
+  max-width: 46rem;
+  margin-inline: auto;
+}
+.travel__stay .icon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--gold);
+}
+.travel__stay h3 {
+  font-style: italic;
+  color: var(--burgundy);
+}
+.travel__stay p {
+  max-width: 46ch;
+}
+.travel__stay-place {
+  font-size: var(--fs-small);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+.travel__stay-actions {
+  margin-top: 0.8rem;
+}
+
+/* contact card */
+.travel__contact {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding: 2.4rem 1.8rem;
+  background: var(--burgundy);
+  color: var(--ivory);
+  border: 1px solid var(--gold-line);
+  border-top: 2px solid var(--gold);
+}
+.travel__contact .eyebrow {
+  color: var(--gold);
+}
+.travel__contact h3 {
+  color: var(--ivory);
+  font-style: italic;
+}
+.travel__contact-text {
+  color: color-mix(in srgb, var(--ivory) 82%, transparent);
+  max-width: 44ch;
+}
+.travel__contact-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem);
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+.travel__contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.8rem;
+}
+
+/* finale: share actions sit side by side */
+.final__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.4rem;
 }

@@ -30,7 +30,9 @@ export function initCountdown(data) {
   let first = true;
   let lastMinute = -1;
   const tick = () => {
-    const diff = Math.max(0, target - Date.now()); // never negative
+    const now = Date.now();
+    const past = now >= target;
+    const diff = Math.abs(target - now); // counts down to the wedding, then up from it
     const s = Math.floor(diff / 1000);
     set('days', Math.floor(s / 86400), !first);
     set('hours', Math.floor((s % 86400) / 3600), !first);
@@ -38,9 +40,9 @@ export function initCountdown(data) {
     set('seconds', s % 60, !first);
     first = false;
 
-    if (diff === 0) {
-      const within12h = Date.now() - target < 12 * 3600 * 1000;
-      const msg = within12h ? data.countdown.afterTitle : data.countdown.afterLater;
+    if (past) {
+      const within12h = now - target < 12 * 3600 * 1000;
+      const msg = within12h ? data.countdown.afterTitle : data.countdown.marriedSub || data.countdown.afterLater;
       if (sub.textContent !== msg) sub.textContent = msg;
       grid.classList.add('is-done');
     }
@@ -48,7 +50,9 @@ export function initCountdown(data) {
     if (minute !== lastMinute) {
       lastMinute = minute;
       live.textContent = diff
-        ? `${Math.floor(s / 86400)} days, ${Math.floor((s % 86400) / 3600)} hours and ${Math.floor((s % 3600) / 60)} minutes to go.`
+        ? past
+          ? `${Math.floor(s / 86400)} days married.`
+          : `${Math.floor(s / 86400)} days, ${Math.floor((s % 86400) / 3600)} hours and ${Math.floor((s % 3600) / 60)} minutes to go.`
         : sub.textContent;
     }
   };

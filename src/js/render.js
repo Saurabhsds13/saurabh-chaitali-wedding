@@ -292,32 +292,44 @@ function wedding(d) {
   const w = d.wedding;
   const dp = dateParts(e.startsAt);
   const href = mapsHref(w.location);
+  const dust = Array.from({ length: 14 }, () => '<i></i>').join('');
   return `
   <section class="section wedding" id="wedding" aria-labelledby="wedding-title">
+    ${garland('garland--royal')}
     <div class="wedding__pattern" aria-hidden="true"></div>
+    <div class="wedding__glow" aria-hidden="true"></div>
+    <div class="wedding__dust" aria-hidden="true">${dust}</div>
     <div class="wedding__feather wedding__feather--l" aria-hidden="true">${use('feather')}</div>
     <div class="wedding__feather wedding__feather--r" aria-hidden="true">${use('feather')}</div>
     <div class="container wedding__inner">
       <header class="section-head section-head--light" data-reveal>
+        <p class="eyebrow wedding__eyebrow">${esc(w.transliteration)}</p>
         <p class="deva wedding__deva" lang="mr">${esc(w.shubhVivah)}</p>
-        ${use('lotus', 'ornament ornament--lg')}
-        <h2 id="wedding-title">${esc(w.heading)}</h2>
+        <div class="wedding__flourish" aria-hidden="true"><span class="rule"></span>${use('lotus', 'ornament ornament--lg')}<span class="rule"></span></div>
+        <h2 class="wedding__title" id="wedding-title"><span class="rule" aria-hidden="true"></span>${esc(w.heading)}<span class="rule" aria-hidden="true"></span></h2>
+        <p class="section-head__sub wedding__sub">${esc(w.headingSub)}</p>
       </header>
 
-      <div class="wedding__arch" data-reveal>
+      <div class="wedding__arch">
+        <div class="wedding__mandala" aria-hidden="true">${use('mandala')}</div>
         ${templeArch}
         <div class="wedding__arch-content">
+          <span class="wedding__monogram">${esc(d.couple.monogram)}</span>
           <p class="wedding__date">${esc(dp.day)} ${esc(dp.month.toUpperCase())} ${esc(dp.year)}</p>
           <span class="rule rule--gold"></span>
+          <p class="eyebrow wedding__muhurat">${esc(w.muhuratLabel)}</p>
           <p class="wedding__time">${esc(formatTime(e.startsAt))}</p>
           <p class="wedding__venue">${esc(e.venue.toUpperCase())}</p>
           <p class="wedding__desc">${esc(e.description)}</p>
+          <p class="deva wedding__blessing" lang="mr">${esc(w.blessing)}</p>
           ${calMenu(d, e, 'cal--light')}
         </div>
       </div>
 
+      <div class="wedding__divider" data-reveal aria-hidden="true">${use('sprig', 'ornament wedding__sprig')}</div>
+
       <div class="location" id="location" data-reveal>
-        ${photo({ src: w.venuePhoto, alt: w.venuePhotoAlt, cls: 'photo--arch location__photo' })}
+        ${photo({ src: w.venuePhoto, alt: w.venuePhotoAlt, cls: 'photo--arch location__photo', extra: 'data-parallax-wrap' })}
         <div class="location__text">
           ${use('paisley', 'ornament ornament--sm')}
           <h3>${esc(w.location.heading)}</h3>
@@ -331,6 +343,89 @@ function wedding(d) {
           }
         </div>
       </div>
+    </div>
+  </section>`;
+}
+
+/* ── 7b. Travel & stay + contact ───────────────────────────────────── */
+function travel(d) {
+  const t = d.travel;
+  const c = d.contact;
+  const stayEv = eventById(d, 'haldi');
+
+  const dirHref = (r) => {
+    if (r.mapsUrl) return r.mapsUrl;
+    const dest = r.toEventId ? eventById(d, r.toEventId)?.venue || r.to : r.to;
+    if (!r.from || !dest) return '';
+    return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(r.from)}&destination=${encodeURIComponent(dest)}`;
+  };
+
+  const routes = t.routes
+    .map((r) => {
+      const href = dirHref(r);
+      const facts = [
+        r.distance ? `<span class="travel__fact"><strong>${esc(r.distance)}</strong><span>Distance</span></span>` : '',
+        r.time ? `<span class="travel__fact"><strong>${esc(r.time)}</strong><span>Travel time</span></span>` : '',
+      ]
+        .filter(Boolean)
+        .join('');
+      return `
+    <li class="travel__route" data-reveal>
+      <div class="travel__route-head">${icons.navigation}<h3>${esc(r.title)}</h3></div>
+      ${facts ? `<div class="travel__facts">${facts}</div>` : ''}
+      ${r.note ? `<p class="travel__note">${esc(r.note)}</p>` : ''}
+      ${href ? `<a class="text-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>` : ''}
+    </li>`;
+    })
+    .join('');
+
+  const waChat = c.phone
+    ? `https://wa.me/91${encodeURIComponent(c.phone)}?text=${encodeURIComponent(c.whatsappMessage || '')}`
+    : '';
+  const telHref = c.phone ? `tel:+91${encodeURIComponent(c.phone)}` : '';
+
+  return `
+  <section class="section travel" id="travel" aria-labelledby="travel-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        ${use('paisley', 'ornament')}
+        <h2 id="travel-title">${esc(t.heading)}</h2>
+        <p class="section-head__sub">${esc(t.subheading)}</p>
+        <p class="section-head__lead">${esc(t.stayNote)}</p>
+      </header>
+
+      <ul class="travel__routes">${routes}</ul>
+
+      <div class="travel__stay" data-reveal>
+        ${icons.home}
+        <h3>${esc(t.stayHeading)}</h3>
+        <p>${esc(t.stayText)}</p>
+        ${
+          stayEv?.location
+            ? `<p class="travel__stay-place">${esc(stayEv.location)}${stayEv.venue ? ` · ${esc(stayEv.venue)}` : ''}</p>`
+            : ''
+        }
+        ${
+          stayEv?.mapsUrl
+            ? `<p class="travel__stay-actions"><a class="btn btn--burgundy" href="${esc(stayEv.mapsUrl)}" target="_blank" rel="noopener noreferrer">${icons.navigation}<span>Get directions</span></a></p>`
+            : ''
+        }
+      </div>
+
+      ${
+        c.phone
+          ? `<div class="travel__contact" data-reveal>
+        <p class="eyebrow">${esc(c.heading)}</p>
+        <h3>${esc(c.name)}</h3>
+        <p class="travel__contact-text">${esc(c.text)}</p>
+        <p class="travel__contact-num">${esc(c.phoneDisplay || c.phone)}</p>
+        <div class="travel__contact-actions">
+          ${telHref ? `<a class="btn btn--gold" href="${esc(telHref)}">${icons.phone}<span>Call ${esc(c.name)}</span></a>` : ''}
+          ${waChat ? `<a class="btn btn--ghost-light" href="${esc(waChat)}" target="_blank" rel="noopener noreferrer">${icons.whatsapp}<span>WhatsApp ${esc(c.name)}</span></a>` : ''}
+        </div>
+      </div>`
+          : ''
+      }
     </div>
   </section>`;
 }
@@ -397,6 +492,7 @@ function finale(d, wedding) {
       <p class="final__date" data-final>${esc(dp)}</p>
       <div class="final__actions" data-final>
         <button type="button" class="btn btn--ghost-light" data-share>${icons.share}<span>Share this invitation</span></button>
+        <button type="button" class="btn btn--ghost-light" data-share-whatsapp>${icons.whatsapp}<span>Share on WhatsApp</span></button>
       </div>
     </div>
   </section>`;
@@ -416,6 +512,7 @@ export function render(d) {
     ${timeline(d)}
     ${haldi(d)}
     ${wedding(d)}
+    ${travel(d)}
     ${countdown(d)}
     ${family(d)}
     ${finale(d, wed)}

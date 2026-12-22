@@ -63,14 +63,14 @@ export const weddingData = {
         name: 'Saurabh',
         role: 'The Groom',
         text: 'Saurabh is a software engineer who loves to travel, click photographs and play badminton. He is the more practical one of the two, and good food and a good cup of coffee will always make him smile. Chaitali admires his clear communication and his positive outlook on everything.',
-        photo: img('details/saurabh.jpg'),
+        photo: img('details/saurabh.png'),
         alt: 'Portrait of Saurabh',
       },
       {
         name: 'Chaitali',
         role: 'The Bride',
         text: 'Chaitali is a software engineer too. She loves reading, crafting, drawing and painting. She is the more emotional one of the two, and Saurabh treasures her innocence and how readily she accepts things.',
-        photo: img('details/chaitali.JPG'),
+        photo: img('details/chaitali.png'),
         alt: 'Portrait of Chaitali',
       },
     ],
@@ -213,7 +213,11 @@ export const weddingData = {
   /* ── 7. Wedding section + location ──────────────────────────────────── */
   wedding: {
     heading: 'THE WEDDING',
-    shubhVivah: 'शुभविवाह',
+    shubhVivah: 'शुभ विवाह',
+    transliteration: 'Shubh Vivah · An Auspicious Union',
+    headingSub: 'Two souls, two families, one sacred bond.',
+    muhuratLabel: 'Shubh Muhurat',
+    blessing: '॥ मंगलमस्तु ॥',
     venuePhoto: img('wedding/venue.jpg'),
     venuePhotoAlt: 'The wedding venue',
     location: {
@@ -230,6 +234,59 @@ export const weddingData = {
     },
   },
 
+  /* ── 7b. Contact ───────────────────────────────────────────────────── */
+  contact: {
+    name: 'Saurabh',
+    heading: 'Need help planning your trip?',
+    text: 'Call or WhatsApp Saurabh anytime for directions, timings or stay details.',
+    phone: '7972227009',
+    phoneDisplay: '+91 79722 27009',
+    whatsappMessage: 'Hi Saurabh & Chaitali!',
+  },
+
+  /* ── 7c. Travel & stay ─────────────────────────────────────────────── */
+  travel: {
+    heading: 'TRAVEL & STAY',
+    subheading: 'How to reach us from Mumbai and Pune.',
+    stayNote:
+      'All out-of-town guests stay with us at the Haldi venue in Ner, Dhule — one base for the Mehendi, the Haldi and the Wedding.',
+    stayHeading: 'Stay with us',
+    stayText:
+      'Reach the Haldi venue by 1 January and simply stay on: the Mehendi & Sangeet, the Haldi and then the Wedding are all within easy reach of the same address.',
+    /*
+     * One card per route. distance / time / note are plain text — edit freely.
+     *  from / to feed the "Open in Google Maps" directions link.
+     *  toEventId: use an event id to pull its venue as the destination.
+     * Leave distance or time empty to hide that fact chip.
+     */
+    routes: [
+      {
+        title: 'Pune → Haldi venue',
+        from: 'Pune, Maharashtra',
+        to: 'Ner, Dhule, Maharashtra',
+        distance: '≈ 340 km',
+        time: '≈ 7 hrs',
+        note: 'Comfortable route via Nashik (NH-60). Leave by noon to arrive in time for the evening Haldi.',
+      },
+      {
+        title: 'Mumbai → Haldi venue',
+        from: 'Mumbai, Maharashtra',
+        to: 'Ner, Dhule, Maharashtra',
+        distance: '≈ 330 km',
+        time: '≈ 7 hrs',
+        note: 'Via the Nashik–Dhule road (NH-3). An early start beats the weekend traffic.',
+      },
+      {
+        title: 'Stay → Wedding venue',
+        from: 'Ner, Dhule, Maharashtra',
+        toEventId: 'wedding',
+        distance: '',
+        time: '',
+        note: 'A short drive from the stay — everyone travels together from the Haldi venue.',
+      },
+    ],
+  },
+
   /* ── 8. Countdown ──────────────────────────────────────────────────── */
   countdown: {
     heading: 'COUNTING DOWN',
@@ -237,6 +294,7 @@ export const weddingData = {
     targetEventId: 'wedding',
     afterTitle: 'Today, we celebrate.',
     afterLater: 'Thank you for celebrating with us.',
+    marriedSub: 'Happily married — and counting.',
   },
 
   /* ── 9. Family invitation ──────────────────────────────────────────── */
@@ -287,6 +345,7 @@ export const weddingData = {
     { label: 'Haldi', target: 'haldi' },
     { label: 'Wedding', target: 'wedding' },
     { label: 'Location', target: 'location' },
+    { label: 'Travel', target: 'travel' },
   ],
 };
 

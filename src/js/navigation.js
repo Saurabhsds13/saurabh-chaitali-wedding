@@ -111,7 +111,12 @@ export function initNavigation(shareData) {
       toast(ok ? 'Invitation link copied' : url);
     }
   };
+  const shareWhatsApp = () => {
+    const text = `${shareData.shareText} ${url}`.trim();
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  };
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-share]')) share();
+    else if (e.target.closest('[data-share-whatsapp]')) shareWhatsApp();
   });
 }
