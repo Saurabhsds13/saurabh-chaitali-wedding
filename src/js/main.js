@@ -12,7 +12,7 @@ import { initCountdown } from './countdown.js';
 import { initAudio } from './audio.js';
 import { initGallery } from './gallery.js';
 import { initCalendar } from './calendar.js';
-import { initAnimations, playHeroIntro } from './animations.js';
+import { initAnimations, playHeroIntro, initHeroAmbient } from './animations.js';
 import { initWelcome } from './welcome.js';
 
 setTimeZone(data.timezone);
@@ -22,7 +22,7 @@ const app = document.getElementById('app');
 
 /* Photos that have not been added yet fall back to an elegant placeholder. */
 const markMissing = (img) => {
-  const holder = img.closest('.photo, .gallery__item, .hero__media, .final__media');
+  const holder = img.closest('.photo, .gallery__item, .hero__frame, .final__media');
   holder?.classList.add('is-missing');
   img.removeAttribute('src');
   img.hidden = true;
@@ -40,6 +40,7 @@ initCountdown(data);
 initGallery(data.gallery);
 initCalendar(data);
 const animated = initAnimations();
+initHeroAmbient();
 /* Only offer music controls when the MP3 has actually been added. */
 const hasAudio = async (src) => {
   try {
@@ -87,6 +88,8 @@ initWelcome({
 
 /* Make sure the hero is never left hidden if the intro cannot run. */
 if (!animated) document.documentElement.classList.remove('anim');
+
+
 
 
 

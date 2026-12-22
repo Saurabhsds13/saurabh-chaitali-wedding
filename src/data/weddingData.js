@@ -40,6 +40,7 @@ export const weddingData = {
 
   /* ── 2. Hero ────────────────────────────────────────────────────────── */
   hero: {
+    eyebrow: 'The Wedding of',
     image: img('hero/hero.jpg'),
     alt: 'Saurabh and Chaitali together',
     // CSS object-position: choose where the crop should focus (x y)
@@ -69,7 +70,7 @@ export const weddingData = {
         name: 'Chaitali',
         role: 'The Bride',
         text: 'Chaitali is a software engineer too. She loves reading, crafting, drawing and painting. She is the more emotional one of the two, and Saurabh treasures her innocence and how readily she accepts things.',
-        photo: img('details/chaitali.jpg'),
+        photo: img('details/chaitali.JPG'),
         alt: 'Portrait of Chaitali',
       },
     ],
@@ -127,14 +128,14 @@ export const weddingData = {
      * Add, remove or reorder entries freely.
      */
     items: [
-      { src: img('prewedding/prewedding-01.jpg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '', ratio: 'portrait' },
-      { src: img('prewedding/prewedding-02.jpg'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '', ratio: 'landscape' },
-      { src: img('prewedding/prewedding-03.jpg'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '', ratio: 'square' },
+      { src: img('prewedding/prewedding-01.jpeg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '', ratio: 'portrait' },
+      { src: img('prewedding/prewedding-02.JPG'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '', ratio: 'landscape' },
+      { src: img('prewedding/prewedding-03.JPG'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '', ratio: 'square' },
       { src: img('prewedding/prewedding-04.jpg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '', ratio: 'tall' },
       { src: img('prewedding/prewedding-05.jpg'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '', ratio: 'landscape' },
       { src: img('prewedding/prewedding-06.jpg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '', ratio: 'portrait' },
       { src: img('prewedding/prewedding-07.jpg'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '', ratio: 'square' },
-      { src: img('prewedding/prewedding-08.jpg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '', ratio: 'portrait' },
+      { src: img('prewedding/prewedding-08.jpeg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '', ratio: 'portrait' },
       // Video example (uncomment and add files):
       // { type: 'video', src: media('video/prewedding.mp4'), poster: img('prewedding/video-poster.jpg'), alt: 'Pre-wedding film', caption: 'Our pre-wedding film', ratio: 'landscape' },
     ],
@@ -288,6 +289,9 @@ export const weddingData = {
     { label: 'Location', target: 'location' },
   ],
 };
+
+
+
 
 
 

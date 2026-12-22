@@ -1,9 +1,14 @@
-/* Elements are hidden before they reveal ONLY when GSAP is running
+﻿/* Elements are hidden before they reveal ONLY when GSAP is running
    (the `anim` class is added by JS) and motion is allowed.
    Without JS, or with reduced motion, everything is simply visible. */
 @media (prefers-reduced-motion: no-preference) {
   .anim [data-reveal],
   .anim [data-final],
+  .anim .hero__eyebrow,
+  .anim .hero__flourish,
+  .anim .hero__outline,
+  .anim .hero__ring,
+  .anim .hero__spark,
   .anim .hero__invite,
   .anim .hero__date,
   .anim .hero__amp,
@@ -15,6 +20,20 @@
   .anim .hero__names {
     opacity: 0;
   }
+
+  /* hero: slow mandala rotation + shimmer across the names */
+  .hero__ring { animation: spin 160s linear infinite; }
+  .hero__ring--inner { animation: spin 110s linear infinite reverse; }
+  @keyframes spin { to { rotate: 360deg; } }
+  .hero--settled .hero__name::after { animation: shine 9s ease-in-out infinite; }
+  .hero--settled .hero__name--b::after { animation-delay: 0.8s; }
+  @keyframes shine {
+    0%, 20% { background-position: 100% 0; }
+    60%, 100% { background-position: 0% 0; }
+  }
+  .hero__spark { animation: twinkle 3.6s ease-in-out infinite; }
+  .hero__spark--2 { animation-delay: -1.8s; }
+  @keyframes twinkle { 50% { opacity: 0.35; transform: scale(0.6); } }
 
   /* hero scroll cue: one slow, quiet line */
   .scroll-cue i {
@@ -67,3 +86,5 @@
     display: none;
   }
 }
+
+

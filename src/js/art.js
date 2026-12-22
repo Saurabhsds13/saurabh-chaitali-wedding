@@ -40,6 +40,14 @@ export const sprite = `
       ${petals(18, 6, 13, 34)}${petals(14, 6, 11, 24)}${petals(9, 5, 9, 13)}<circle cx="50" cy="50" r="3"/>
     </symbol>
 
+    <symbol id="mandala" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="49"/><circle cx="50" cy="50" r="45.5" stroke-dasharray="0.4 2.4"/>
+      ${Array.from({ length: 48 }, (_, i) => `<path d="M50 4.5v3.5" transform="rotate(${i * 7.5} 50 50)"/>`).join('')}
+      ${petals(12, 4.6, 11, 31)}
+      <g transform="rotate(15 50 50)">${petals(12, 3, 7.5, 22)}</g>
+      ${petals(24, 1.4, 4, 40)}
+      <circle cx="50" cy="50" r="9"/><circle cx="50" cy="50" r="3"/>
+    </symbol>
     <symbol id="lotus" viewBox="0 0 120 80">
       <path d="M60 6c13 22 13 48 0 66-13-18-13-44 0-66Z"/>
       <path d="M60 72C40 64 27 42 29 20c17 9 29 29 31 52Z"/>
@@ -151,4 +159,5 @@ export const templeArch = `
   <path d="M160 2v10M154 12h12"/>
   <circle cx="160" cy="2" r="2"/>
 </svg>`;
+
 

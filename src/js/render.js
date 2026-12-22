@@ -87,17 +87,30 @@ function header(d) {
 function hero(d, wedding) {
   const h = d.hero;
   const dp = wedding ? dateParts(wedding.startsAt) : null;
+  const dust = Array.from({ length: 18 }, () => '<i></i>').join('');
   return `
   <section class="hero" id="home" aria-labelledby="hero-title" style="--focus-d:${esc(h.focusDesktop)};--focus-m:${esc(h.focusMobile)}">
-    <div class="hero__media" data-parallax-wrap>
-      <img src="${esc(h.image)}" alt="${esc(h.alt)}" decoding="async" fetchpriority="high" data-parallax />
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__dust" aria-hidden="true">${dust}</div>
+
+    <div class="hero__visual" data-hero-visual>
+      <div class="hero__ring" aria-hidden="true">${use('mandala')}</div>
+      <div class="hero__ring hero__ring--inner" aria-hidden="true">${use('mandala')}</div>
+      <div class="hero__frame" data-parallax-wrap>
+        <img src="${esc(h.image)}" alt="${esc(h.alt)}" decoding="async" fetchpriority="high" data-parallax />
+      </div>
+      <span class="hero__outline" aria-hidden="true"></span>
+      <span class="hero__spark hero__spark--1" aria-hidden="true"></span>
+      <span class="hero__spark hero__spark--2" aria-hidden="true"></span>
     </div>
-    <div class="hero__shade"></div>
+
     <div class="hero__content">
+      <p class="hero__eyebrow eyebrow" data-hero>${esc(h.eyebrow)}</p>
+      <div class="hero__flourish" data-hero aria-hidden="true"><span class="rule"></span>${use('lotus', 'ornament')}<span class="rule"></span></div>
       <h1 class="hero__names" id="hero-title" aria-label="${esc(d.couple.groom)} and ${esc(d.couple.bride)}">
-        <span class="hero__name" aria-hidden="true">${chars(d.couple.groom.toUpperCase())}</span>
-        <span class="hero__amp" aria-hidden="true" data-hero>&amp;</span>
-        <span class="hero__name" aria-hidden="true">${chars(d.couple.bride.toUpperCase())}</span>
+        <span class="hero__name hero__name--a" aria-hidden="true" data-text="${esc(d.couple.groom.toUpperCase())}">${chars(d.couple.groom.toUpperCase())}</span>
+        <span class="hero__amp" aria-hidden="true" data-hero><i></i>&amp;<i></i></span>
+        <span class="hero__name hero__name--b" aria-hidden="true" data-text="${esc(d.couple.bride.toUpperCase())}">${chars(d.couple.bride.toUpperCase())}</span>
       </h1>
       <p class="hero__invite" data-hero>${h.lines.map(esc).join('<br />')}</p>
       ${
@@ -109,7 +122,6 @@ function hero(d, wedding) {
     <a class="scroll-cue" href="#story" data-nav="story" data-hero aria-label="Scroll to our story"><span>Scroll</span><i></i></a>
   </section>`;
 }
-
 function story(d) {
   const s = d.story;
   const people = s.people
@@ -421,6 +433,8 @@ export function render(d) {
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 }
+
+
 
 
 

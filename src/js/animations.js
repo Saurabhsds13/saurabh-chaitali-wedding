@@ -1,4 +1,4 @@
-import gsap from 'gsap';
+﻿import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { $, $$, prefersReducedMotion } from './utils.js';
 
@@ -130,17 +130,90 @@ export function initAnimations() {
 }
 
 /* ── Hero: cinematic reveal ──────────────────────────────────────────── */
+const settleHero = () => $('#home')?.classList.add('hero--settled');
+
 export function playHeroIntro() {
   const hero = $('#home');
-  if (!hero || !root.classList.contains('anim')) return;
+  if (!hero) return;
+  if (!root.classList.contains('anim')) return settleHero();
+
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-  tl.fromTo('.hero__media img', { scale: 1.2 }, { scale: 1, duration: 2.8, ease: 'power2.out' }, 0)
-    .fromTo('.hero__shade', { opacity: 0 }, { opacity: 1, duration: 1.6 }, 0)
-    .set('.hero__names', { opacity: 1 }, 0)
-    .fromTo('.hero__name .ch', { yPercent: 115 }, { yPercent: 0, duration: 1.3, stagger: 0.055, ease: 'power4.out' }, 0.35)
-    .fromTo('.hero__amp', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.1 }, 0.9)
-    .fromTo('.hero__invite', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 1.2 }, 1.25)
-    .fromTo('.hero__date', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 1.2 }, 1.5)
-    .fromTo('.scroll-cue', { opacity: 0 }, { opacity: 1, duration: 1 }, 2)
-    .fromTo('.site-header', { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 1 }, 1.4);
+  tl.fromTo('.hero__frame', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.8, ease: 'power4.inOut', clearProps: 'clipPath' }, 0)
+    .fromTo('.hero__frame img', { scale: 1.25 }, { scale: 1, duration: 2.8, ease: 'power2.out' }, 0)
+    .fromTo('.hero__outline', { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 1.8 }, 0.5)
+    .fromTo('.hero__ring', { opacity: 0, scale: 0.75, rotate: -30 }, { opacity: (i) => (i ? 0.15 : 0.2), scale: 1, rotate: 0, duration: 2.6, stagger: 0.2, ease: 'power2.out' }, 0.3)
+    .fromTo('.hero__spark', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 1.2, stagger: 0.3 }, 1.4)
+    .fromTo('.hero__eyebrow', { opacity: 0, y: 14, letterSpacing: '0.7em' }, { opacity: 1, y: 0, letterSpacing: '0.4em', duration: 1.6 }, 0.6)
+    .fromTo('.hero__flourish', { opacity: 0, scaleX: 0.5 }, { opacity: 1, scaleX: 1, duration: 1.2 }, 0.8)
+    .set('.hero__names', { opacity: 1 }, 0.8)
+    .fromTo('.hero__name .ch', { yPercent: 118, rotate: 4 }, { yPercent: 0, rotate: 0, duration: 1.4, stagger: 0.05, ease: 'power4.out' }, 0.9)
+    .fromTo('.hero__amp', { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 1.2 }, 1.5)
+    .fromTo('.hero__invite', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 1.2 }, 1.9)
+    .fromTo('.hero__date', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 1.2 }, 2.15)
+    .fromTo('.scroll-cue', { opacity: 0 }, { opacity: 1, duration: 1 }, 2.6)
+    .fromTo('.site-header', { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 1 }, 1.4)
+    .add(() => {
+      // letters have landed: drop their transforms, then let the gold shimmer + echo outline in
+      gsap.set('.hero__name .ch', { clearProps: 'transform' });
+      settleHero();
+    }, 3);
 }
+
+/* ── Hero: ambient motion (gold dust, gentle mouse parallax) ─────────── */
+export function initHeroAmbient() {
+  const hero = $('#home');
+  if (!hero || prefersReducedMotion()) return;
+
+  const small = window.matchMedia('(max-width: 48em)').matches;
+  const dust = $$('.hero__dust i', hero).filter((_, i) => !small || i % 2 === 0);
+  const tweens = dust.map((el, i) => {
+    gsap.set(el, { left: `${gsap.utils.random(2, 98)}%`, top: `${gsap.utils.random(20, 98)}%`, scale: gsap.utils.random(0.6, 1.6) });
+    return gsap.fromTo(
+      el,
+      { opacity: 0, y: 0, x: 0 },
+      {
+        keyframes: [
+          { opacity: 0.9, duration: 1.6 },
+          { opacity: 0, duration: gsap.utils.random(3, 5) },
+        ],
+        y: gsap.utils.random(-140, -60),
+        x: gsap.utils.random(-30, 30),
+        duration: gsap.utils.random(5, 8),
+        ease: 'sine.inOut',
+        repeat: -1,
+        delay: i * 0.4,
+        paused: true,
+      },
+    );
+  });
+  // only run while the hero is on screen
+  ScrollTrigger.create({
+    trigger: hero,
+    start: 'top bottom',
+    end: 'bottom top',
+    onToggle: (self) => tweens.forEach((t) => (self.isActive ? t.play() : t.pause())),
+  });
+
+  // desktop pointer parallax
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const frame = $('.hero__visual', hero);
+    const rings = $$('.hero__ring', hero);
+    const names = $('.hero__names', hero);
+    const fx = gsap.quickTo(frame, 'x', { duration: 1.2, ease: 'power3.out' });
+    const fy = gsap.quickTo(frame, 'y', { duration: 1.2, ease: 'power3.out' });
+    const nx = gsap.quickTo(names, 'x', { duration: 1.6, ease: 'power3.out' });
+    const ny = gsap.quickTo(names, 'y', { duration: 1.6, ease: 'power3.out' });
+    const rx = rings.map((r, i) => gsap.quickTo(r, 'x', { duration: 1.8, ease: 'power3.out' }));
+    hero.addEventListener('pointermove', (e) => {
+      const px = e.clientX / window.innerWidth - 0.5;
+      const py = e.clientY / window.innerHeight - 0.5;
+      fx(px * -14);
+      fy(py * -10);
+      nx(px * 10);
+      ny(py * 6);
+      rx.forEach((q, i) => q(px * (i ? 26 : 38)));
+    });
+  }
+}
+
+
