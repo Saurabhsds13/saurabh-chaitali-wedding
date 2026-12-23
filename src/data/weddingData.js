@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ─────────────────────────────────────────────────────────────────────────
  *  SINGLE SOURCE OF TRUTH for the whole invitation.
  *  Edit text, dates, venues, photos, audio and map links here only.
@@ -63,14 +63,14 @@ export const weddingData = {
         name: 'Saurabh',
         role: 'The Groom',
         text: 'Saurabh is a software engineer who loves to travel, click photographs and play badminton. He is the more practical one of the two, and good food and a good cup of coffee will always make him smile. Chaitali admires his clear communication and his positive outlook on everything.',
-        photo: img('details/saurabh.png'),
+        photo: img('details/saurabh.jpg'),
         alt: 'Portrait of Saurabh',
       },
       {
         name: 'Chaitali',
         role: 'The Bride',
         text: 'Chaitali is a software engineer too. She loves reading, crafting, drawing and painting. She is the more emotional one of the two, and Saurabh treasures her innocence and how readily she accepts things.',
-        photo: img('details/chaitali.png'),
+        photo: img('details/chaitali.jpg'),
         alt: 'Portrait of Chaitali',
       },
     ],
@@ -104,6 +104,10 @@ export const weddingData = {
         label: '24 October 2026',
         title: 'The engagement',
         text: 'The day it became official, with blessings from everyone who matters most.',
+        photos: [
+          { src: img('details/ring1.jpg'), alt: 'The engagement day' },
+          { src: img('details/ring2.jpg'), alt: 'The engagement day' },
+        ],
       },
       {
         label: 'Then came the shopping',
@@ -120,28 +124,49 @@ export const weddingData = {
 
   /* ── 4. Pre-wedding memories ────────────────────────────────────────── */
   gallery: {
+    eyebrow: 'Pre-Wedding Memories',
     heading: 'THE BEGINNING OF FOREVER',
     subheading: 'A few moments from the road that led us here.',
     /*
-     * ratio: 'portrait' | 'tall' | 'square' | 'landscape' | 'wide'
+     * The frame shape is automatic, from each photo's real size: upright = arch, near-square = round,
+     * landscape = rectangle (upright photos take turns as arch, petal and soft rectangle).
+     * Optional per photo: shape: 'arch' | 'petal' | 'round' | 'rect',
+     * featured: true (full-width opener), mono: true (keep it black and white).
      * type : 'image' (default) or 'video' (add src + poster)
      * Add, remove or reorder entries freely.
      */
     items: [
-      { src: img('prewedding/prewedding-01.jpeg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '', ratio: 'portrait' },
-      { src: img('prewedding/prewedding-02.JPG'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '', ratio: 'landscape' },
-      { src: img('prewedding/prewedding-03.JPG'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '', ratio: 'square' },
-      { src: img('prewedding/prewedding-04.jpg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '', ratio: 'tall' },
-      { src: img('prewedding/prewedding-05.jpg'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '', ratio: 'landscape' },
-      { src: img('prewedding/prewedding-06.jpg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '', ratio: 'portrait' },
-      { src: img('prewedding/prewedding-07.jpg'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '', ratio: 'square' },
-      { src: img('prewedding/prewedding-08.jpeg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '', ratio: 'portrait' },
-      // Video example (uncomment and add files):
-      // { type: 'video', src: media('video/prewedding.mp4'), poster: img('prewedding/video-poster.jpg'), alt: 'Pre-wedding film', caption: 'Our pre-wedding film', ratio: 'landscape' },
+      { src: img('prewedding/prewedding-03.JPG'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '', featured: true },
+      { src: img('prewedding/prewedding-01.jpeg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '' },
+      { src: img('prewedding/prewedding-09.jpeg'), alt: 'Saurabh and Chaitali, black and white portrait', caption: '', mono: true },
+      { src: img('prewedding/prewedding-02.JPG'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '' },
+      { src: img('prewedding/prewedding-04.jpg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '' },
+      { src: img('prewedding/flowers.jpg'), alt: 'Flowers Saurabh gave to Chaitali', caption: '' },
+      { src: img('prewedding/prewedding-05.jpg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '' },
+      { src: img('prewedding/prewedding-07.jpg'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '' },
+      { src: img('prewedding/prewedding-06.jpg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '' },
+      { src: img('prewedding/prewedding-08.jpeg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '' },
+      // More photos are in the folder (prewedding/a.jpg, b.jpg). Add them here when you want them shown.
     ],
   },
 
-  /* ── 5. Timeline / events ───────────────────────────────────────────── */
+  /* ── Pre-wedding film (YouTube) ────────────────────────────────────────
+   * Paste the YouTube link in youtubeUrl (watch, youtu.be, shorts or embed links all work).
+   * Leave it empty and the whole section stays hidden.
+   * The video loads only when a visitor taps play (fast page, no tracking until then).
+   */
+  film: {
+    enabled: true,
+    eyebrow: 'The Film',
+    heading: 'OUR PRE-WEDDING FILM',
+    subheading: 'Press play and step into our story.',
+    youtubeUrl: '',
+    aspect: '16 / 9', // use '9 / 16' for a vertical video
+    caption: '',
+    playLabel: 'Play the film',
+  },
+
+  /* ── 5. Timeline / events ──────────────────────────────────────────── */
   timeline: {
     heading: 'THE CELEBRATION',
     subheading: 'Three days of rituals, music, laughter and togetherness.',
@@ -214,10 +239,21 @@ export const weddingData = {
   wedding: {
     heading: 'THE WEDDING',
     shubhVivah: 'शुभ विवाह',
-    transliteration: 'Shubh Vivah · An Auspicious Union',
     headingSub: 'Two souls, two families, one sacred bond.',
     muhuratLabel: 'Shubh Muhurat',
     blessing: '॥ मंगलमस्तु ॥',
+    /*
+     * Optional "Wedding Day" schedule. Hidden while empty. Add only confirmed items, e.g.
+     * { time: '5:45 PM', title: 'Muhurat', text: 'Optional short note' }
+     */
+    scheduleHeading: 'The Wedding Day',
+    schedule: [],
+    /*
+     * Optional guest notes (parking, dress code, etc.). Hidden while empty. e.g.
+     * { title: 'Parking', text: 'Parking is available at the venue.' }
+     */
+    notesHeading: 'Good to Know',
+    notes: [],
     venuePhoto: img('wedding/venue.jpg'),
     venuePhotoAlt: 'The wedding venue',
     location: {
@@ -235,6 +271,22 @@ export const weddingData = {
   },
 
   /* ── 7b. Contact ───────────────────────────────────────────────────── */
+  /* Full-width photo shown between "Memories" and the timeline. Leave src empty to hide it. */
+  photoBreak: {
+    src: img('prewedding/sunset.jpg'),
+    alt: 'Our hands forming a heart around the setting sun',
+    caption: 'Two Hearts. One Beautiful Beginning.',
+  },
+
+  /* RSVP button (WhatsApp message to the number in `contact`). Set enabled: false to hide. */
+  rsvp: {
+    enabled: true,
+    heading: 'Kindly Respond',
+    text: 'Let us know you will be joining us. A quick message is all we need.',
+    label: 'RSVP on WhatsApp',
+    message: "Namaste! We would love to join Saurabh & Chaitali's celebration.\nName:\nNumber of guests:",
+  },
+
   contact: {
     name: 'Saurabh',
     heading: 'Need help planning your trip?',
@@ -300,6 +352,7 @@ export const weddingData = {
   /* ── 9. Family invitation ──────────────────────────────────────────── */
   family: {
     heading: 'WITH LOVE AND BLESSINGS',
+    photo: { src: img('details/handholds.jpg'), alt: 'Two hands held together' },
     lines: [
       'Together with our families, we invite you to be part of our special celebration.',
       'Your presence and blessings will make our wedding even more memorable.',

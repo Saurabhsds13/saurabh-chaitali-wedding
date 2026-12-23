@@ -30,7 +30,7 @@
   /* layout */
   --gutter: clamp(1.25rem, 5vw, 3.5rem);
   --container: 74rem;
-  --section-y: clamp(5rem, 11vw, 9.5rem);
+  --section-y: clamp(5.5rem, 13vw, 11rem);
   --header-h: 4.25rem;
 
   /* motion */

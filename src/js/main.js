@@ -1,8 +1,10 @@
-﻿import '../css/variables.css';
+import '../css/fonts.css';
+import '../css/variables.css';
 import '../css/global.css';
 import '../css/sections.css';
 import '../css/animations.css';
 import '../css/responsive.css';
+import '../css/polish.css';
 
 import { weddingData as data } from '../data/weddingData.js';
 import { render } from './render.js';
@@ -12,6 +14,7 @@ import { initCountdown } from './countdown.js';
 import { initAudio } from './audio.js';
 import { initGallery } from './gallery.js';
 import { initCalendar } from './calendar.js';
+import { initFilm } from './film.js';
 import { initAnimations, playHeroIntro, initHeroAmbient } from './animations.js';
 import { initWelcome } from './welcome.js';
 
@@ -22,12 +25,12 @@ const app = document.getElementById('app');
 
 /* Photos that have not been added yet fall back to an elegant placeholder. */
 const markMissing = (img) => {
-  const holder = img.closest('.photo, .gallery__item, .hero__frame, .final__media');
+  const holder = img.closest('.photo, .gallery__item, .hero__frame, .final__media, .photo-break');
   holder?.classList.add('is-missing');
   img.removeAttribute('src');
   img.hidden = true;
 };
-document.addEventListener('error', (e) => e.target instanceof HTMLImageElement && markMissing(e.target), true);
+document.addEventListener('error', (e) => e.target instanceof HTMLImageElement && !e.target.dataset.fallback && markMissing(e.target), true);
 
 app.innerHTML = render(data);
 
@@ -55,6 +58,8 @@ const hasAudio = async (src) => {
 };
 const [entryOk, mainOk] = await Promise.all([hasAudio(data.audio.entry.src), hasAudio(data.audio.main.src)]);
 const audio = initAudio(data.audio, { entry: entryOk, main: mainOk });
+/* Playing the film pauses the site music (it never resumes by itself). */
+initFilm({ onPlay: () => audio.pause() });
 
 /* Welcome-screen music toggle (starts the entry track after a tap) */
 const welcomeMusic = $('#welcome-music');

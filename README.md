@@ -1,4 +1,4 @@
-﻿# Saurabh & Chaitali: Wedding Invitation
+# Saurabh & Chaitali: Wedding Invitation
 
 A static, mobile-first invitation microsite (HTML, CSS, vanilla JS, GSAP).
 No backend, database or paid services. It deploys to GitHub Pages.
@@ -49,6 +49,8 @@ wedding/venue.jpg, final.jpg
 - To add a video, use the commented `type: 'video'` example (put the MP4 and a poster image in `public/assets/`).
 - Run `npm run images` to shrink oversized photos (max 2000px wide, JPEG quality 82). Originals are saved to `photos-original/` (git-ignored). Aim for under ~400 KB per photo, because most guests will open the link on mobile data.
 
+### Pre-wedding film (YouTube)
+Paste the YouTube link into `film.youtubeUrl` in `weddingData.js` (watch, youtu.be, shorts and embed links all work). Until a link is set, the whole section stays hidden. The video loads only when a visitor taps play, so the page stays fast, and playing it pauses the site music. For a vertical video set `film.aspect` to `'9 / 16'`. Make sure the video is **Public** or **Unlisted** on YouTube and that embedding is allowed.
 ### Replacing the music
 Two optional tracks go in `public/assets/audio/` (paths are set in `audio` inside `weddingData.js`):
 

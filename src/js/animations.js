@@ -1,4 +1,4 @@
-﻿import gsap from 'gsap';
+import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { $, $$, prefersReducedMotion } from './utils.js';
 
@@ -98,7 +98,7 @@ export function initAnimations() {
       });
     }
 
-    /* wedding: arch draws itself, gold dust drifts while the section is on screen */
+    /* wedding: the arch draws itself */
     const wed = $('#wedding');
     if (wed) {
       const arch = $('.wedding__arch', wed);
@@ -110,7 +110,6 @@ export function initAnimations() {
       });
       archTl
         .fromTo(arch, { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0)
-        .fromTo('.wedding__mandala', { opacity: 0, scale: 0.72, rotate: -24 }, { opacity: 0.14, scale: 1, rotate: 0, duration: 2.4, ease: 'power2.out' }, 0)
         .to(strokes, { strokeDashoffset: 0, duration: 2, stagger: 0.35, ease: 'power2.inOut' }, 0.15)
         .fromTo('.wedding__arch-content > *', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.11 }, '-=1.2');
       gsap.fromTo(
@@ -118,40 +117,7 @@ export function initAnimations() {
         { yPercent: -6 },
         { yPercent: 6, ease: 'none', scrollTrigger: { trigger: wed, start: 'top bottom', end: 'bottom top', scrub: true } },
       );
-      const isSmallWed = window.matchMedia('(max-width: 48em)').matches;
-      const motes = $$('.wedding__dust i', wed).filter((_, i) => !isSmallWed || i % 2 === 0);
-      const moteTweens = motes.map((el, i) => {
-        gsap.set(el, {
-          left: `${gsap.utils.random(4, 96)}%`,
-          top: `${gsap.utils.random(25, 100)}%`,
-          scale: gsap.utils.random(0.6, 1.5),
-        });
-        return gsap.fromTo(
-          el,
-          { opacity: 0, y: 0, x: 0 },
-          {
-            keyframes: [
-              { opacity: 0.9, duration: 1.6 },
-              { opacity: 0, duration: gsap.utils.random(3, 5) },
-            ],
-            y: gsap.utils.random(-120, -40),
-            x: gsap.utils.random(-24, 24),
-            duration: gsap.utils.random(5, 8),
-            ease: 'sine.inOut',
-            repeat: -1,
-            delay: i * 0.35,
-            paused: true,
-          },
-        );
-      });
-      ScrollTrigger.create({
-        trigger: wed,
-        start: 'top bottom',
-        end: 'bottom top',
-        onToggle: (self) => moteTweens.forEach((t) => (self.isActive ? t.play() : t.pause())),
-      });
     }
-
     /* final section: staged reveal, then the scene gently fades out */
     const finalEl = $('#final');
     if (finalEl) {

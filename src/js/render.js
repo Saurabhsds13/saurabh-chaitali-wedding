@@ -1,8 +1,18 @@
-﻿import { esc, formatDate, formatTime, dateParts } from './utils.js';
+import { esc, formatDate, formatTime, dateParts } from './utils.js';
 import { activeEvents, eventInfo, googleUrl } from './calendar.js';
+import photoMeta from 'virtual:photo-meta';
 import { icons, sprite, use, ganesha, floralCorner, garland, templeArch } from './art.js';
 
 /* ── helpers ──────────────────────────────────────────────────────────── */
+/* Real photo sizes (read at build time) drive each frame's shape, so nothing is cropped oddly. */
+const IMG_PREFIX = `${import.meta.env.BASE_URL}assets/images/`;
+const ratioOf = (src, fallback = 0.8) => {
+  const m = photoMeta[String(src).replace(IMG_PREFIX, '')];
+  return m ? m.w / m.h : fallback;
+};
+const shapeOf = (r) => (r < 0.92 ? 'arch' : r <= 1.12 ? 'round' : 'rect');
+const LEGACY_RATIO = { portrait: 0.8, tall: 0.667, square: 1, landscape: 1.333, wide: 1.778 };
+
 const chars = (word) =>
   [...word].map((c) => `<span class="ch-wrap"><span class="ch">${esc(c)}</span></span>`).join('');
 
@@ -140,7 +150,7 @@ function story(d) {
         <h3 class="chapters-title" data-reveal>${esc(s.chaptersHeading || '')}</h3>
         <ol class="chapters">${s.chapters
           .map(
-            (c) => `<li class="chapter" data-reveal><span class="chapter__dot" aria-hidden="true"></span><p class="chapter__date">${esc(c.label)}</p><div class="chapter__body"><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p></div></li>`,
+            (c) => `<li class="chapter" data-reveal><span class="chapter__dot" aria-hidden="true"></span><p class="chapter__date">${esc(c.label)}</p><div class="chapter__body"><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p>${c.photos && c.photos.length ? `<div class="chapter__photos">${c.photos.map((p) => `<div class="photo chapter__photo" style="--r:${ratioOf(p.src, 0.67).toFixed(3)}"><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async" /></div>`).join('')}</div>` : ''}</div></li>`,
           )
           .join('')}</ol>
       </div>`
@@ -166,12 +176,16 @@ function story(d) {
 
 function memories(d) {
   const g = d.gallery;
+  let upright = 0; // upright photos take turns: arch, petal, soft rectangle
   const items = g.items
     .map((it, i) => {
       const isVideo = it.type === 'video';
       const thumb = isVideo ? it.poster : it.src;
+      const r = Math.min(1.9, Math.max(0.55, ratioOf(thumb, LEGACY_RATIO[it.ratio] || 0.8)));
+      let shape = it.shape || (it.featured ? 'rect' : shapeOf(r));
+      if (!it.shape && !it.featured && shape === 'arch') shape = ['arch', 'petal', 'rect'][upright++ % 3];
       return `
-      <li class="gallery__item gallery__item--${esc(it.ratio || 'portrait')}" data-reveal>
+      <li class="gallery__item gallery__item--${shape}${it.featured ? ' gallery__item--featured' : ''}${it.mono ? ' gallery__item--mono' : ''}" style="--r:${r.toFixed(3)}" data-reveal>
         <button type="button" class="gallery__btn" data-index="${i}" aria-label="Open ${isVideo ? 'video' : 'photo'} ${i + 1}: ${esc(it.alt)}">
           <img src="${esc(thumb)}" alt="${esc(it.alt)}" loading="lazy" decoding="async" />
           ${isVideo ? `<span class="gallery__play">${icons.play}</span>` : ''}
@@ -185,6 +199,7 @@ function memories(d) {
     <div class="container">
       <header class="section-head section-head--light" data-reveal>
         ${use('blossom', 'ornament')}
+        ${g.eyebrow ? `<p class="eyebrow gallery__eyebrow">${esc(g.eyebrow)}</p>` : ''}
         <h2 id="memories-title">${esc(g.heading)}</h2>
         <p class="section-head__sub">${esc(g.subheading)}</p>
       </header>
@@ -235,6 +250,65 @@ function eventCard(d, e, i) {
       ${calMenu(d, e)}
     </article>
   </li>`;
+}
+
+function photoBreak(d) {
+  const p = d.photoBreak;
+  if (!p || !p.src) return '';
+  const r = ratioOf(p.src, 1.6);
+  const cap = p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : '';
+  // upright photo: show it whole in an arch over a blurred copy of itself (no cropping)
+  if (r < 1.15) {
+    return `
+  <figure class="photo-break photo-break--tall" style="--r:${r.toFixed(3)}" data-reveal>
+    <img class="photo-break__bg" src="${esc(p.src)}" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+    <div class="photo-break__fg"><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async" /></div>
+    ${cap}
+  </figure>`;
+  }
+  return `
+  <figure class="photo-break" data-reveal>
+    <div class="photo-break__media" data-parallax-wrap>
+      <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async" data-parallax />
+    </div>
+    ${cap}
+  </figure>`;
+}
+const youtubeId = (url = '') => {
+  const m = String(url).trim().match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/) || String(url).trim().match(/^([\w-]{11})$/);
+  return m ? m[1] : '';
+};
+
+function film(d) {
+  const f = d.film;
+  const id = f && f.enabled ? youtubeId(f.youtubeUrl) : '';
+  if (!id) return '';
+  const tall = String(f.aspect || '').replace(/\s/g, '') === '9/16';
+  return `
+  <section class="section film" id="film" aria-labelledby="film-title">
+    <div class="container">
+      <header class="section-head section-head--light" data-reveal>
+        ${use('lotus', 'ornament')}
+        ${f.eyebrow ? `<p class="eyebrow film__eyebrow">${esc(f.eyebrow)}</p>` : ''}
+        <h2 id="film-title">${esc(f.heading)}</h2>
+        ${f.subheading ? `<p class="section-head__sub">${esc(f.subheading)}</p>` : ''}
+      </header>
+      <div class="film__stage${tall ? ' film__stage--tall' : ''}" data-reveal>
+        <span class="film__corner film__corner--tl" aria-hidden="true"></span>
+        <span class="film__corner film__corner--tr" aria-hidden="true"></span>
+        <span class="film__corner film__corner--bl" aria-hidden="true"></span>
+        <span class="film__corner film__corner--br" aria-hidden="true"></span>
+        <div class="film__frame" style="--ratio:${esc(f.aspect || '16 / 9')}">
+          <button type="button" class="film__play" data-yt="${esc(id)}" data-title="${esc(f.heading)}" aria-label="${esc(f.playLabel || 'Play the film')}">
+            <img class="film__poster" src="https://i.ytimg.com/vi/${esc(id)}/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="film__btn">${icons.play}</span>
+            <span class="film__label">${esc(f.playLabel || 'Play the film')}</span>
+          </button>
+        </div>
+      </div>
+      ${f.caption ? `<p class="film__note" data-reveal>${esc(f.caption)}</p>` : ''}
+    </div>
+  </section>`;
 }
 
 function timeline(d) {
@@ -292,42 +366,57 @@ function wedding(d) {
   const w = d.wedding;
   const dp = dateParts(e.startsAt);
   const href = mapsHref(w.location);
-  const dust = Array.from({ length: 14 }, () => '<i></i>').join('');
+  const schedule = (w.schedule || []).filter((s) => s.time && s.title);
+  const notes = (w.notes || []).filter((n) => n.title && n.text);
   return `
   <section class="section wedding" id="wedding" aria-labelledby="wedding-title">
     ${garland('garland--royal')}
     <div class="wedding__pattern" aria-hidden="true"></div>
     <div class="wedding__glow" aria-hidden="true"></div>
-    <div class="wedding__dust" aria-hidden="true">${dust}</div>
-    <div class="wedding__feather wedding__feather--l" aria-hidden="true">${use('feather')}</div>
-    <div class="wedding__feather wedding__feather--r" aria-hidden="true">${use('feather')}</div>
     <div class="container wedding__inner">
       <header class="section-head section-head--light" data-reveal>
-        <p class="eyebrow wedding__eyebrow">${esc(w.transliteration)}</p>
         <p class="deva wedding__deva" lang="mr">${esc(w.shubhVivah)}</p>
         <div class="wedding__flourish" aria-hidden="true"><span class="rule"></span>${use('lotus', 'ornament ornament--lg')}<span class="rule"></span></div>
         <h2 class="wedding__title" id="wedding-title"><span class="rule" aria-hidden="true"></span>${esc(w.heading)}<span class="rule" aria-hidden="true"></span></h2>
         <p class="section-head__sub wedding__sub">${esc(w.headingSub)}</p>
       </header>
-
-      <div class="wedding__arch">
-        <div class="wedding__mandala" aria-hidden="true">${use('mandala')}</div>
-        ${templeArch}
-        <div class="wedding__arch-content">
-          <span class="wedding__monogram">${esc(d.couple.monogram)}</span>
-          <p class="wedding__date">${esc(dp.day)} ${esc(dp.month.toUpperCase())} ${esc(dp.year)}</p>
-          <span class="rule rule--gold"></span>
-          <p class="eyebrow wedding__muhurat">${esc(w.muhuratLabel)}</p>
-          <p class="wedding__time">${esc(formatTime(e.startsAt))}</p>
-          <p class="wedding__venue">${esc(e.venue.toUpperCase())}</p>
-          <p class="wedding__desc">${esc(e.description)}</p>
-          <p class="deva wedding__blessing" lang="mr">${esc(w.blessing)}</p>
-          ${calMenu(d, e, 'cal--light')}
+      <div class="wedding__stage">
+        <div class="wedding__diya wedding__diya--l" aria-hidden="true">${use('diya')}</div>
+        <div class="wedding__diya wedding__diya--r" aria-hidden="true">${use('diya')}</div>
+        <div class="wedding__arch">
+          ${templeArch}
+          <div class="wedding__arch-content">
+            <p class="wedding__date">${esc(dp.day)} ${esc(dp.month.toUpperCase())} ${esc(dp.year)}</p>
+            <p class="wedding__weekday">${esc(dp.weekday)}</p>
+            <span class="rule rule--gold"></span>
+            <p class="eyebrow wedding__muhurat">${esc(w.muhuratLabel)}</p>
+            <p class="wedding__time">${esc(formatTime(e.startsAt))}</p>
+            <p class="wedding__venue">${esc(e.venue.toUpperCase())}</p>
+            <p class="wedding__desc">${esc(e.description)}</p>
+            <p class="deva wedding__blessing" lang="mr">${esc(w.blessing)}</p>
+            ${calMenu(d, e, 'cal--light')}
+          </div>
         </div>
       </div>
-
+      ${
+        schedule.length
+          ? `<div class="wedding__schedule" data-reveal>
+        <h3>${esc(w.scheduleHeading || 'The Wedding Day')}</h3>
+        <ol>${schedule
+          .map((s) => `<li><span class="sched__time">${esc(s.time)}</span><div><h4>${esc(s.title)}</h4>${s.text ? `<p>${esc(s.text)}</p>` : ''}</div></li>`)
+          .join('')}</ol>
+      </div>`
+          : ''
+      }
+      ${
+        notes.length
+          ? `<div class="wedding__notes" data-reveal>
+        <h3>${esc(w.notesHeading || 'Good to Know')}</h3>
+        <ul>${notes.map((n) => `<li><h4>${esc(n.title)}</h4><p>${esc(n.text)}</p></li>`).join('')}</ul>
+      </div>`
+          : ''
+      }
       <div class="wedding__divider" data-reveal aria-hidden="true">${use('sprig', 'ornament wedding__sprig')}</div>
-
       <div class="location" id="location" data-reveal>
         ${photo({ src: w.venuePhoto, alt: w.venuePhotoAlt, cls: 'photo--arch location__photo', extra: 'data-parallax-wrap' })}
         <div class="location__text">
@@ -346,7 +435,6 @@ function wedding(d) {
     </div>
   </section>`;
 }
-
 /* ── 7b. Travel & stay + contact ───────────────────────────────────── */
 function travel(d) {
   const t = d.travel;
@@ -460,7 +548,7 @@ function family(d) {
   return `
   <section class="section family" id="family" aria-labelledby="family-title">
     <div class="container family__inner">
-      ${use('lotus', 'ornament ornament--lg')}
+      ${f.photo && f.photo.src ? `<div class="photo family__medallion" data-reveal><img src="${esc(f.photo.src)}" alt="${esc(f.photo.alt)}" loading="lazy" decoding="async" /></div>` : use('lotus', 'ornament ornament--lg')}
       <h2 id="family-title" data-reveal>${esc(f.heading)}</h2>
       <div class="family__text" data-reveal>${f.lines.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
       ${
@@ -468,6 +556,15 @@ function family(d) {
           ? `<div class="family__list" data-reveal>${fams
               .map((x) => `<div><h3>${esc(x.title)}</h3><p>${x.members.map(esc).join('<br />')}</p></div>`)
               .join('')}</div>`
+          : ''
+      }
+      ${
+        d.rsvp?.enabled && d.contact?.phone
+          ? `<div class="family__rsvp" data-reveal>
+        <p class="eyebrow">${esc(d.rsvp.heading)}</p>
+        <p>${esc(d.rsvp.text)}</p>
+        <a class="btn btn--burgundy" href="https://wa.me/91${encodeURIComponent(d.contact.phone)}?text=${encodeURIComponent(d.rsvp.message)}" target="_blank" rel="noopener noreferrer">${icons.whatsapp}<span>${esc(d.rsvp.label)}</span></a>
+      </div>`
           : ''
       }
       <p class="family__sign" data-reveal>${esc(f.signOff)}</p>
@@ -509,6 +606,8 @@ export function render(d) {
     ${hero(d, wed)}
     ${story(d)}
     ${memories(d)}
+    ${photoBreak(d)}
+    ${film(d)}
     ${timeline(d)}
     ${haldi(d)}
     ${wedding(d)}

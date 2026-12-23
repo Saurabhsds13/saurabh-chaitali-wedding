@@ -39,7 +39,6 @@ export function initCountdown(data) {
     set('minutes', Math.floor((s % 3600) / 60), !first);
     set('seconds', s % 60, !first);
     first = false;
-
     if (past) {
       const within12h = now - target < 12 * 3600 * 1000;
       const msg = within12h ? data.countdown.afterTitle : data.countdown.marriedSub || data.countdown.afterLater;

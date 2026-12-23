@@ -1,4 +1,4 @@
-﻿/* Mobile-first: base styles target phones. Enhancements below. */
+/* Mobile-first: base styles target phones. Enhancements below. */
 
 /* ≥ 30em (480px) large phones */
 @media (min-width: 30em) {
@@ -184,9 +184,6 @@
     padding: 2.2rem 2.2rem;
   }
 
-  .wedding__feather {
-    display: block;
-  }
   .wedding__arch {
     width: min(100%, 34rem);
   }

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * All decorative artwork is drawn as inline SVG line-art (no image requests).
  * Shapes use currentColor, so colour is controlled from CSS.
  */
@@ -60,14 +60,6 @@ export const sprite = `
       <path d="M18 77h84" />
     </symbol>
 
-    <symbol id="feather" viewBox="0 0 60 150">
-      <path d="M30 150V54"/>
-      <ellipse cx="30" cy="34" rx="15" ry="26"/>
-      <ellipse cx="30" cy="34" rx="9" ry="16"/>
-      <ellipse cx="30" cy="34" rx="3.5" ry="7"/>
-      <path d="M30 60c-10 4-16 12-18 24M30 60c10 4 16 12 18 24M30 76c-9 3-14 10-16 20M30 76c9 3 14 10 16 20M30 92c-7 2-11 8-12 16M30 92c7 2 11 8 12 16"/>
-    </symbol>
-
     <symbol id="paisley" viewBox="0 0 60 84">
       <path d="M30 80C6 74 3 42 19 25c8-8 11-14 11-23 13 13 25 29 23 49-2 16-11 29-23 29Z"/>
       <path d="M30 65c-12-4-13-18-3-28"/>
@@ -75,6 +67,14 @@ export const sprite = `
       <path d="M38 30c4 6 6 12 5 19"/>
     </symbol>
 
+    <symbol id="diya" viewBox="0 0 80 90">
+      <path d="M40 4c9 11 11 20 0 31-11-11-9-20 0-31Z" fill="currentColor" fill-opacity=".4"/>
+      <path d="M40 17c3.5 5 4 9 0 13-4-4-3.5-8 0-13Z"/>
+      <path d="M6 44h68c0 17-14 27-34 27S6 61 6 44Z"/>
+      <path d="M74 44c5-1 7-5 7-9"/>
+      <path d="M26 71l-5 11h38l-5-11M18 82h44"/>
+      <path d="M22 54c10 6 26 6 36 0" stroke-dasharray="1 3"/>
+    </symbol>
     <symbol id="sprig" viewBox="0 0 120 40">
       <path d="M2 20h116"/>
       <path d="M22 20c4-9 10-12 16-12-2 8-8 12-16 12ZM22 20c4 9 10 12 16 12-2-8-8-12-16-12ZM58 20c4-9 10-12 16-12-2 8-8 12-16 12ZM58 20c4 9 10 12 16 12-2-8-8-12-16-12Z"/>
