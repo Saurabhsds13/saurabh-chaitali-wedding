@@ -369,7 +369,7 @@
   box-shadow: 0 0 0 1px var(--gold-soft), 0 0 0 10px var(--ivory), 0 0 0 11px var(--gold-soft);
 }
 @media (min-width: 48em) {
-  .family__medallion { width: 22rem; margin-bottom: 1.4rem; }
+  .family__medallion { margin-bottom: 0; }
 }
 
 /* ═════════════════════════════════════════════════════════════════════
@@ -387,24 +387,120 @@
   .haldi__photos--2 { grid-template-columns: 1.1fr 0.9fr; max-width: 54rem; gap: 2.2rem; }
 }
 
-/* engagement chapter: one larger lead photo, the two ring photos beneath */
+/* engagement chapter: the three photos sit in one row, all the same size */
 .chapter__photos--lead {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 8.5rem));
-  gap: 0.7rem;
+  grid-template-columns: repeat(3, minmax(0, 8rem));
+  gap: 0.5rem;
 }
-.chapter__photos--lead .chapter__photo { flex: none; width: 100%; }
-.chapter__photos--lead .chapter__photo:first-child { grid-column: 1 / -1; width: min(100%, 13rem); }
+.chapter__photos--lead .chapter__photo { flex: none; width: 100%; aspect-ratio: 3 / 4; }
 @media (min-width: 48em) {
-  .chapter__photos--lead { grid-template-columns: repeat(2, minmax(0, 10rem)); }
-  .chapter__photos--lead .chapter__photo:first-child { width: min(100%, 15rem); }
+  .chapter__photos--lead { grid-template-columns: repeat(3, minmax(0, 9rem)); gap: 0.7rem; }
   .chapter:nth-child(odd) .chapter__photos--lead { justify-content: end; }
-  .chapter:nth-child(odd) .chapter__photos--lead .chapter__photo:first-child { justify-self: end; }
 }
-
 /* RSVP illustration: the white sticker background blends into the ivory page */
 .rsvp__cartoon {
   width: min(52vw, 11rem);
   height: auto;
   mix-blend-mode: multiply;
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   FAMILY: photo and blessing side by side, RSVP as a vertical card below
+   ═════════════════════════════════════════════════════════════════════ */
+.family__media { display: grid; justify-items: center; }
+.family__body { display: grid; justify-items: center; gap: 1.8rem; }
+.family__medallion { margin-bottom: 0; }
+.rsvp__text { display: grid; gap: 0.9rem; justify-items: center; }
+/* the names always stay on a single line; the size scales with the screen so they fit */
+.family__names { white-space: nowrap; letter-spacing: 0.06em; font-size: clamp(1.15rem, 5.8vw, 2.1rem); }
+
+@media (min-width: 48em) {
+  .family__inner {
+    max-width: 66rem;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 6vw, 5.5rem);
+    row-gap: clamp(2.5rem, 5vw, 3.5rem);
+    align-items: center;
+    justify-items: stretch;
+    text-align: left;
+  }
+  .family__medallion { width: 100%; }
+  .family__body { justify-items: start; gap: 1.5rem; text-align: left; }
+  .family__text { text-wrap: pretty; }
+  .family__sign { margin-top: 0.4rem; }
+  .family__names { font-size: clamp(1.6rem, 3.4vw, 3rem); }
+  .family__list { text-align: left; }
+
+  /* RSVP: stays a vertical card, centred beneath both columns */
+  .family__rsvp { grid-column: 1 / -1; justify-self: center; width: 100%; }
+}
+@media (min-width: 62em) {
+  .family__inner { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); }
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   FINAL: text at the top left, photo placed lower and fixed in place
+   (no oversizing or parallax, so nobody's head is cut off)
+   ═════════════════════════════════════════════════════════════════════ */
+.final { align-items: start; justify-items: stretch; }
+.final__media {
+  --img-top: var(--top-m, 16%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 calc(var(--img-top) + 6%), #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 calc(var(--img-top) + 6%), #000 82%, transparent 100%);
+}
+.final__media img {
+  inset: var(--img-top) 0 0 0;
+  width: 100%;
+  height: calc(100% - var(--img-top));
+  object-position: var(--focus-m, 100% 50%);
+}
+.final__content {
+  justify-items: start;
+  text-align: left;
+  width: min(var(--container), 100% - var(--gutter) * 2);
+  max-width: none;
+  margin-inline: auto;
+  padding: clamp(5.5rem, 14svh, 8rem) 0 2rem;
+  text-shadow: 0 1px 18px rgb(20 4 10 / 0.5);
+}
+.final__content > * { max-width: 28rem; }
+.final__actions { justify-content: flex-start; }
+
+/* phones: text first, then the photo beneath it, fading into the footer */
+@media (max-width: 47.99em) {
+  .final { display: flex; flex-direction: column; min-height: 0; }
+  .final__content { order: 1; }
+  .final__media {
+    order: 2;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    margin-top: -0.5rem;
+  }
+  .final__veil { background: linear-gradient(180deg, transparent 0 55%, rgb(30 8 17 / 0.5) 100%); }
+}
+
+/* tablets and desktop: photo fills the section, text sits over its quiet top-left corner */
+@media (min-width: 48em) {
+  .final__media { --img-top: var(--top, 0%); }
+  .final__media img { object-position: var(--focus, 72% 0%); }
+  .final__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(30 8 17 / 0.82), rgb(30 8 17 / 0.4) 42%, transparent 72%);
+    pointer-events: none;
+  }
+  .final__content { padding-bottom: 6rem; }
+  .final__content > * { max-width: 26rem; }
+}
+
+/* Haldi with three photos: the middle one is wider and taller, the outer two sit level beneath it */
+.haldi__photos--3 {
+  grid-template-columns: 1fr 1.2fr 1fr;
+  align-items: end;
+  max-width: 62rem;
+  margin-inline: auto;
 }

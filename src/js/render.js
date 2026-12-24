@@ -545,41 +545,47 @@ function countdown(d) {
 function family(d) {
   const f = d.family;
   const fams = f.families.filter((x) => x.members.length);
+  const rsvp = d.rsvp;
   return `
   <section class="section family" id="family" aria-labelledby="family-title">
     <div class="container family__inner">
-      ${f.photo && f.photo.src ? `<div class="photo family__medallion" data-reveal><img src="${esc(f.photo.src)}" alt="${esc(f.photo.alt)}" loading="lazy" decoding="async" /></div>` : use('lotus', 'ornament ornament--lg')}
-      <h2 id="family-title" data-reveal>${esc(f.heading)}</h2>
-      <div class="family__text" data-reveal>${f.lines.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
+      <div class="family__media">
+        ${f.photo && f.photo.src ? `<div class="photo family__medallion" data-reveal><img src="${esc(f.photo.src)}" alt="${esc(f.photo.alt)}" loading="lazy" decoding="async" /></div>` : use('lotus', 'ornament ornament--lg')}
+      </div>
+      <div class="family__body">
+        <h2 id="family-title" data-reveal>${esc(f.heading)}</h2>
+        <div class="family__text" data-reveal>${f.lines.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
+        ${
+          fams.length
+            ? `<div class="family__list" data-reveal>${fams
+                .map((x) => `<div><h3>${esc(x.title)}</h3><p>${x.members.map(esc).join('<br />')}</p></div>`)
+                .join('')}</div>`
+            : ''
+        }
+        <p class="family__sign" data-reveal>${esc(f.signOff)}</p>
+        <p class="family__names" data-reveal>${esc(d.couple.groom.toUpperCase())} <span class="amp">&amp;</span> ${esc(d.couple.bride.toUpperCase())}</p>
+      </div>
       ${
-        fams.length
-          ? `<div class="family__list" data-reveal>${fams
-              .map((x) => `<div><h3>${esc(x.title)}</h3><p>${x.members.map(esc).join('<br />')}</p></div>`)
-              .join('')}</div>`
-          : ''
-      }
-      ${
-        d.rsvp?.enabled && d.contact?.phone
+        rsvp?.enabled && d.contact?.phone
           ? `<div class="family__rsvp" data-reveal>
-        ${d.rsvp.image ? `<img class="rsvp__cartoon" src="${esc(d.rsvp.image)}" alt="${esc(d.rsvp.imageAlt || '')}" loading="lazy" decoding="async" />` : ''}
-        <p class="eyebrow">${esc(d.rsvp.heading)}</p>
-        <p>${esc(d.rsvp.text)}</p>
-        <a class="btn btn--burgundy" href="https://wa.me/91${encodeURIComponent(d.contact.phone)}?text=${encodeURIComponent(d.rsvp.message)}" target="_blank" rel="noopener noreferrer">${icons.whatsapp}<span>${esc(d.rsvp.label)}</span></a>
+        ${rsvp.image ? `<img class="rsvp__cartoon" src="${esc(rsvp.image)}" alt="${esc(rsvp.imageAlt || '')}" loading="lazy" decoding="async" />` : ''}
+        <div class="rsvp__text">
+          <p class="eyebrow">${esc(rsvp.heading)}</p>
+          <p>${esc(rsvp.text)}</p>
+        </div>
+        <a class="btn btn--burgundy" href="https://wa.me/91${encodeURIComponent(d.contact.phone)}?text=${encodeURIComponent(rsvp.message)}" target="_blank" rel="noopener noreferrer">${icons.whatsapp}<span>${esc(rsvp.label)}</span></a>
       </div>`
           : ''
       }
-      <p class="family__sign" data-reveal>${esc(f.signOff)}</p>
-      <p class="family__names" data-reveal>${esc(d.couple.groom.toUpperCase())} <span class="amp">&amp;</span> ${esc(d.couple.bride.toUpperCase())}</p>
     </div>
   </section>`;
 }
-
 function finale(d, wedding) {
   const f = d.final;
   const dp = wedding ? formatDate(wedding.startsAt) : '';
   return `
   <section class="final" id="final" aria-labelledby="final-title">
-    <div class="final__media" data-parallax-wrap><img src="${esc(f.photo)}" alt="${esc(f.photoAlt)}" style="object-position:${esc(f.focus || '50% 30%')}" loading="lazy" decoding="async" data-parallax /></div>
+    <div class="final__media" style="--focus:${esc(f.focus || '72% 0%')};--focus-m:${esc(f.focusMobile || '100% 50%')};--top:${esc(f.imageTop || '0%')};--top-m:${esc(f.imageTopMobile || '16%')}"><img src="${esc(f.photo)}" alt="${esc(f.photoAlt)}" loading="lazy" decoding="async" /></div>
     <div class="final__veil"></div>
     <div class="final__sparkles" aria-hidden="true">${Array.from({ length: 12 }, () => '<i></i>').join('')}</div>
     <div class="final__content">

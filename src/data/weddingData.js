@@ -105,8 +105,8 @@ export const weddingData = {
         title: 'The engagement',
         text: 'The day it became official, with blessings from everyone who matters most.',
         photos: [
-          { src: img('details/engagement.jpg'), alt: 'Saurabh and Chaitali on their engagement day' },
           { src: img('details/ring1.jpg'), alt: 'The engagement day' },
+          { src: img('details/engagement.jpg'), alt: 'Saurabh and Chaitali on their engagement day' },
           { src: img('details/ring2.jpg'), alt: 'The engagement day' },
         ],
       },
@@ -166,7 +166,7 @@ export const weddingData = {
     eyebrow: 'The Film',
     heading: 'OUR PRE-WEDDING FILM',
     subheading: 'Press play and step into our story.',
-    youtubeUrl: '',
+    youtubeUrl: 'https://youtu.be/AGaD8M918rQ',
     aspect: '16 / 9', // use '9 / 16' for a vertical video
     caption: '',
     playLabel: 'Play the film',
@@ -236,6 +236,7 @@ export const weddingData = {
     headingSub: 'A LITTLE SUNSHINE BEFORE FOREVER',
     photos: [
       { src: img('haldi/haldi-couple.jpg'), alt: 'Saurabh and Chaitali at their Haldi, smiling in yellow' },
+      { src: img('haldi/middle.jpeg'), alt: 'Saurabh and Chaitali standing together by the lake' },
       { src: img('haldi/haldi-chaitali.jpg'), alt: 'Chaitali at the Haldi, wearing a flower necklace' },
     ],
   },
@@ -377,11 +378,21 @@ export const weddingData = {
 
   /* ── 10. Final thank you ───────────────────────────────────────────── */
   final: {
-    heading: 'THE BEGINNING OF FOREVER',
+    heading: 'OUR STORY CONTINUES', // the gallery already uses THE BEGINNING OF FOREVER
     thanks: 'Thank you for being part of our journey.',
     signOff: 'With love,',
     photo: img('wedding/final.jpg'),
-    focus: '72% 45%', // where the crop centres; the couple stand right of centre
+    /*
+     * Closing photo placement (this photo only):
+     *  imageTop / imageTopMobile : margin above the photo, so nobody's head is cut off and the
+     *                              text has room above it. Increase it to push the photo lower.
+     *  focus / focusMobile       : which part of the photo stays in view (x y). The couple stand
+     *                              right of centre, so phones anchor to the right.
+     */
+    imageTop: '0%',
+    imageTopMobile: '16%',
+    focus: '72% 0%',
+    focusMobile: '100% 50%',
     photoAlt: 'Saurabh and Chaitali standing on a wooden boat on a still lake',
   },
 
