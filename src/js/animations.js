@@ -32,6 +32,25 @@ export function initAnimations() {
       );
     });
 
+    /* photo wipes: photographs are revealed from the bottom up as they scroll into view */
+    const wipes = $$('.photo, .gallery__btn, .photo-break__fg').filter((el) => !el.closest('.lightbox'));
+    try {
+      wipes.forEach((el) => {
+        gsap.fromTo(
+          el,
+          { clipPath: 'inset(100% 0% 0% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 1.4,
+            ease: 'power3.inOut',
+            clearProps: 'clipPath',
+            scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+          },
+        );
+      });
+    } catch (err) {
+      gsap.set(wipes, { clearProps: 'clipPath' });
+    }
     /* subtle image parallax */
     $$('[data-parallax-wrap]').forEach((wrap) => {
       const img = $('[data-parallax]', wrap) || $('img', wrap);

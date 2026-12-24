@@ -17,6 +17,8 @@ import { initCalendar } from './calendar.js';
 import { initFilm } from './film.js';
 import { initAnimations, playHeroIntro, initHeroAmbient } from './animations.js';
 import { initWelcome } from './welcome.js';
+import { petalShower } from './petals.js';
+import { initProgress } from './progress.js';
 
 setTimeZone(data.timezone);
 adoptInitialLock();
@@ -82,8 +84,10 @@ initWelcome({
   },
   onOpening: () => {
     if (animated) playHeroIntro();
+    petalShower();
   },
   onDone: () => {
+    initProgress();
     // Opening the page via a #section link: jump there after entering.
     const id = location.hash.slice(1);
     const target = id && document.getElementById(id);

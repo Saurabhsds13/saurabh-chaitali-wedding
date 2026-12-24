@@ -504,3 +504,62 @@
   max-width: 62rem;
   margin-inline: auto;
 }
+
+/* ═════════════════════════════════════════════════════════════════════
+   POLISH: petal shower on entry, gold progress thread
+   ═════════════════════════════════════════════════════════════════════ */
+.petal-shower {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+.petal-shower i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 100% 0 100% 0;
+  opacity: 0;
+  will-change: transform;
+}
+
+.thread {
+  position: fixed;
+  right: 0.55rem;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 36;
+  width: 1px;
+  height: min(44vh, 24rem);
+  background: color-mix(in srgb, var(--gold) 38%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+.thread.is-on { opacity: 1; }
+.thread__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.thread__dot {
+  position: absolute;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 1px solid var(--gold);
+  transition: background 0.5s, box-shadow 0.5s;
+}
+.thread__dot.is-past { background: var(--gold); }
+.thread__dot.is-active { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 28%, transparent); }
+
+@media print {
+  .petal-shower,
+  .thread { display: none !important; }
+}
