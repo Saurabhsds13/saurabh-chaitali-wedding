@@ -105,6 +105,7 @@ export const weddingData = {
         title: 'The engagement',
         text: 'The day it became official, with blessings from everyone who matters most.',
         photos: [
+          { src: img('details/engagement.jpg'), alt: 'Saurabh and Chaitali on their engagement day' },
           { src: img('details/ring1.jpg'), alt: 'The engagement day' },
           { src: img('details/ring2.jpg'), alt: 'The engagement day' },
         ],
@@ -113,6 +114,7 @@ export const weddingData = {
         label: 'Then came the shopping',
         title: 'Mumbai to Pune, and back',
         text: 'Saurabh lives in Mumbai and Chaitali in Pune, so wedding shopping turned into a little road-trip story. First Saurabh travelled to Pune for his shopping, then Chaitali came to Mumbai for hers.',
+        photos: [{ src: img('details/shopping.jpg'), alt: 'Saurabh and Chaitali with their wedding shopping bags' }],
       },
       {
         label: 'Now',
@@ -140,11 +142,15 @@ export const weddingData = {
       { src: img('prewedding/prewedding-01.jpeg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '' },
       { src: img('prewedding/prewedding-09.jpeg'), alt: 'Saurabh and Chaitali, black and white portrait', caption: '', mono: true },
       { src: img('prewedding/prewedding-02.JPG'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '' },
+      { src: img('prewedding/chaitali-saree.jpg'), alt: 'Chaitali in a red saree', caption: '' },
       { src: img('prewedding/prewedding-04.jpg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '' },
       { src: img('prewedding/flowers.jpg'), alt: 'Flowers Saurabh gave to Chaitali', caption: '' },
+      { src: img('prewedding/photography-hobby.jpg'), alt: 'Saurabh taking a photograph while Chaitali waits by the temple wall', caption: 'Saurabh, behind the camera' },
       { src: img('prewedding/prewedding-05.jpg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '' },
       { src: img('prewedding/prewedding-07.jpg'), alt: 'Saurabh and Chaitali, pre-wedding moment', caption: '' },
+      { src: img('prewedding/prewedding-10.jpg'), alt: 'Chaitali resting against Saurabh', caption: '' },
       { src: img('prewedding/prewedding-06.jpg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '' },
+      { src: img('details/chaitali-portrait.jpg'), alt: 'Close portrait of Chaitali', caption: '' },
       { src: img('prewedding/prewedding-08.jpeg'), alt: 'Saurabh and Chaitali, pre-wedding portrait', caption: '' },
       // More photos are in the folder (prewedding/a.jpg, b.jpg). Add them here when you want them shown.
     ],
@@ -229,9 +235,8 @@ export const weddingData = {
     headingMain: 'HALDI',
     headingSub: 'A LITTLE SUNSHINE BEFORE FOREVER',
     photos: [
-      { src: img('haldi/haldi-01.jpg'), alt: 'Haldi celebration' },
-      { src: img('haldi/haldi-02.jpg'), alt: 'Haldi celebration' },
-      { src: img('haldi/haldi-03.jpg'), alt: 'Haldi celebration' },
+      { src: img('haldi/haldi-couple.jpg'), alt: 'Saurabh and Chaitali at their Haldi, smiling in yellow' },
+      { src: img('haldi/haldi-chaitali.jpg'), alt: 'Chaitali at the Haldi, wearing a flower necklace' },
     ],
   },
 
@@ -282,6 +287,8 @@ export const weddingData = {
   rsvp: {
     enabled: true,
     heading: 'Kindly Respond',
+    image: img('details/cartoon-couple.jpg'),
+    imageAlt: 'Illustration of Saurabh and Chaitali',
     text: 'Let us know you will be joining us. A quick message is all we need.',
     label: 'RSVP on WhatsApp',
     message: "Namaste! We would love to join Saurabh & Chaitali's celebration.\nName:\nNumber of guests:",
@@ -374,7 +381,8 @@ export const weddingData = {
     thanks: 'Thank you for being part of our journey.',
     signOff: 'With love,',
     photo: img('wedding/final.jpg'),
-    photoAlt: 'Saurabh and Chaitali',
+    focus: '72% 45%', // where the crop centres; the couple stand right of centre
+    photoAlt: 'Saurabh and Chaitali standing on a wooden boat on a still lake',
   },
 
   /* ── Audio ─────────────────────────────────────────────────────────────

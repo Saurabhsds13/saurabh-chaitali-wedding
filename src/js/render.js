@@ -150,7 +150,7 @@ function story(d) {
         <h3 class="chapters-title" data-reveal>${esc(s.chaptersHeading || '')}</h3>
         <ol class="chapters">${s.chapters
           .map(
-            (c) => `<li class="chapter" data-reveal><span class="chapter__dot" aria-hidden="true"></span><p class="chapter__date">${esc(c.label)}</p><div class="chapter__body"><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p>${c.photos && c.photos.length ? `<div class="chapter__photos">${c.photos.map((p) => `<div class="photo chapter__photo" style="--r:${ratioOf(p.src, 0.67).toFixed(3)}"><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async" /></div>`).join('')}</div>` : ''}</div></li>`,
+            (c) => `<li class="chapter" data-reveal><span class="chapter__dot" aria-hidden="true"></span><p class="chapter__date">${esc(c.label)}</p><div class="chapter__body"><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p>${c.photos && c.photos.length ? `<div class="chapter__photos${c.photos.length > 2 ? ' chapter__photos--lead' : ''}">${c.photos.map((p) => `<div class="photo chapter__photo" style="--r:${ratioOf(p.src, 0.67).toFixed(3)}"><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async" /></div>`).join('')}</div>` : ''}</div></li>`,
           )
           .join('')}</ol>
       </div>`
@@ -336,7 +336,7 @@ function haldi(d) {
   const dp = dateParts(e.startsAt);
   const petals = Array.from({ length: 14 }, (_, i) => `<i class="petal petal--${(i % 3) + 1}"></i>`).join('');
   const photos = h.photos
-    .map((p, i) => photo({ src: p.src, alt: p.alt, cls: `photo--arch haldi__photo haldi__photo--${i + 1}`, extra: 'data-reveal' }))
+    .map((p, i) => photo({ src: p.src, alt: p.alt, cls: `photo--arch haldi__photo haldi__photo--${i + 1}`, extra: `data-reveal style="--r:${ratioOf(p.src, 0.75).toFixed(3)}"` }))
     .join('');
   return `
   <section class="section haldi" id="haldi" aria-labelledby="haldi-title">
@@ -355,7 +355,7 @@ function haldi(d) {
       <p class="haldi__desc" data-reveal>${esc(e.description)}</p>
       ${e.mapsUrl ? `<p class="haldi__actions" data-reveal><a class="btn btn--burgundy" href="${esc(e.mapsUrl)}" target="_blank" rel="noopener noreferrer">${icons.navigation}<span>Get directions</span></a></p>` : ''}
       <div class="haldi__cal" data-reveal>${calMenu(d, e)}</div>
-      <div class="haldi__photos">${photos}</div>
+      <div class="haldi__photos haldi__photos--${h.photos.length}">${photos}</div>
     </div>
   </section>`;
 }
@@ -561,6 +561,7 @@ function family(d) {
       ${
         d.rsvp?.enabled && d.contact?.phone
           ? `<div class="family__rsvp" data-reveal>
+        ${d.rsvp.image ? `<img class="rsvp__cartoon" src="${esc(d.rsvp.image)}" alt="${esc(d.rsvp.imageAlt || '')}" loading="lazy" decoding="async" />` : ''}
         <p class="eyebrow">${esc(d.rsvp.heading)}</p>
         <p>${esc(d.rsvp.text)}</p>
         <a class="btn btn--burgundy" href="https://wa.me/91${encodeURIComponent(d.contact.phone)}?text=${encodeURIComponent(d.rsvp.message)}" target="_blank" rel="noopener noreferrer">${icons.whatsapp}<span>${esc(d.rsvp.label)}</span></a>
@@ -578,7 +579,7 @@ function finale(d, wedding) {
   const dp = wedding ? formatDate(wedding.startsAt) : '';
   return `
   <section class="final" id="final" aria-labelledby="final-title">
-    <div class="final__media" data-parallax-wrap><img src="${esc(f.photo)}" alt="${esc(f.photoAlt)}" loading="lazy" decoding="async" data-parallax /></div>
+    <div class="final__media" data-parallax-wrap><img src="${esc(f.photo)}" alt="${esc(f.photoAlt)}" style="object-position:${esc(f.focus || '50% 30%')}" loading="lazy" decoding="async" data-parallax /></div>
     <div class="final__veil"></div>
     <div class="final__sparkles" aria-hidden="true">${Array.from({ length: 12 }, () => '<i></i>').join('')}</div>
     <div class="final__content">

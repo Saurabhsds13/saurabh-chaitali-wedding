@@ -362,9 +362,49 @@
 
 /* hands photograph above the family blessing */
 .family__medallion {
-  width: min(62vw, 12rem);
+  width: min(80vw, 19rem);
   aspect-ratio: 3 / 4;
   border-radius: 999px 999px 0 0;
   margin-bottom: 0.8rem;
   box-shadow: 0 0 0 1px var(--gold-soft), 0 0 0 10px var(--ivory), 0 0 0 11px var(--gold-soft);
+}
+@media (min-width: 48em) {
+  .family__medallion { width: 22rem; margin-bottom: 1.4rem; }
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   PLACED PHOTOS: Haldi pair, engagement set, RSVP illustration
+   ═════════════════════════════════════════════════════════════════════ */
+/* Haldi: each frame follows its photo's real shape instead of a fixed crop */
+.haldi__photo { aspect-ratio: var(--r, 0.75); }
+.haldi__photos--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 40rem;
+  margin-inline: auto;
+  align-items: end;
+}
+@media (min-width: 62em) {
+  .haldi__photos--2 { grid-template-columns: 1.1fr 0.9fr; max-width: 54rem; gap: 2.2rem; }
+}
+
+/* engagement chapter: one larger lead photo, the two ring photos beneath */
+.chapter__photos--lead {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 8.5rem));
+  gap: 0.7rem;
+}
+.chapter__photos--lead .chapter__photo { flex: none; width: 100%; }
+.chapter__photos--lead .chapter__photo:first-child { grid-column: 1 / -1; width: min(100%, 13rem); }
+@media (min-width: 48em) {
+  .chapter__photos--lead { grid-template-columns: repeat(2, minmax(0, 10rem)); }
+  .chapter__photos--lead .chapter__photo:first-child { width: min(100%, 15rem); }
+  .chapter:nth-child(odd) .chapter__photos--lead { justify-content: end; }
+  .chapter:nth-child(odd) .chapter__photos--lead .chapter__photo:first-child { justify-self: end; }
+}
+
+/* RSVP illustration: the white sticker background blends into the ivory page */
+.rsvp__cartoon {
+  width: min(52vw, 11rem);
+  height: auto;
+  mix-blend-mode: multiply;
 }
