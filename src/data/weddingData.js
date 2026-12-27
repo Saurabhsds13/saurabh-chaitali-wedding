@@ -70,7 +70,7 @@ export const weddingData = {
         name: 'Chaitali',
         role: 'The Bride',
         text: 'Chaitali is a software engineer too. She loves reading, crafting, drawing and painting. She is the more emotional one of the two, and Saurabh treasures her innocence and how readily she accepts things.',
-        photo: img('details/chaitali.jpg'),
+        photo: img('details/chaitali.png'),
         alt: 'Portrait of Chaitali',
       },
     ],
